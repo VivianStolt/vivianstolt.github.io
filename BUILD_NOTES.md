@@ -26,4 +26,19 @@ One short entry per step: what Vivian asked, what was built, what she changed or
   - Two reusable blocks: `Panel` (white box) and `SectionLabel` (the letter-spaced "C O N T A C T :" label from the CV).
   - Tests: layout and navigation, language switch and fallback, and a contrast test that checks the colour tokens against WCAG AA.
 - **Checked:** desktop, 375 px and 360 px wide, English and Finnish, no console errors.
+- **Vivian changed or rejected:** nothing; she asked to push the branch.
+
+## Step 3: Content model and project folders (2026-12-19)
+- **Asked:** start step 3 (content model, schema, project folders, how-to).
+- **Built:**
+  - `src/content/schema.ts`: the front matter fields from CLAUDE.md, Section 4, as a typed schema.
+  - `build/markdownContent.ts`: a Vite plugin that turns each `en.md` / `fi.md` into page data. The build stops with the file and field name when something is wrong, when an image has no alt text or its file is missing, or when the slug and folder differ.
+  - Images with the path `TODO` become placeholder boxes with the description, so pages can go live before the images exist. `[TODO: ...]` notes are highlighted.
+  - `src/content/projects.ts`: reads all folders automatically, merges `fi.md` over `en.md` (English fallback), sorts by `order`, and filters by type (`both` counts as design and code). Drafts are hidden on the live site.
+  - 15 project folders from the drafts in CLAUDE.md, plus `_template`. Kongsberg, Racetrack, Literary Lions Forum and Wärtsilä are featured. Entries with no content yet are drafts.
+  - `HOW_TO_ADD_A_PROJECT.md`, for both a computer and GitHub's web editor.
+  - Tests for the schema, the plugin, the template and the real content.
+- **Added to the schema:** `coverAlt`, `timeline` and `draft` (see `docs/DECISIONS.md`).
+- **Not built yet:** pages that show the projects (step 4).
+- **Caught by the new check while building:** a missing pair of quotes in the Racetrack front matter.
 - **Vivian changed or rejected:** _(fill in after review)_

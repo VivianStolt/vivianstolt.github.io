@@ -56,9 +56,11 @@ Vivian must be able to add a new project page without touching components.
 
 - One folder per project: `src/content/projects/<slug>/`, with `en.md`, optional `fi.md`, and an `images/` folder.
 - Front matter per project: `title`, `slug`, `type` (`design` | `code` | `both`), `year`, `role`, `team`, `tools` (list), `summary` (one sentence), `cover`, `featured` (bool), `order`.
+- Added in step 3: `coverAlt` (required when `cover` is an image, for alt text), `timeline` (optional, e.g. "Sep 2022 to May 2023") and `draft` (optional; drafts show in `npm run dev` but not on the live site).
 - Optional fields (add them to the schema now, even if empty): `skills` (list of design and tech skills used, for filtering and a later skills chart), `repo` (GitHub URL), `demo` (URL or video), `client` (name, only if Vivian allows it), `confidential` (bool: when true, the page must not show designs, screenshots or data).
 - `type: both` projects appear under both the Design and the Code filter.
 - A project appears in the list automatically when its folder exists. Write a short `HOW_TO_ADD_A_PROJECT.md` explaining this in plain words. Adding a project must also work from GitHub's web editor (copy a template folder, fill in, upload images, commit).
+- **Validation:** `build/markdownContent.ts` checks every project file against `src/content/schema.ts` at build start and fails with the file and field name. It also fails on a missing alt text, a missing image file, a slug that does not match its folder, and `# ` headings in the body.
 - **Image placeholders:** images are still missing. A missing image (path `TODO`) renders a visible placeholder frame that says what image is expected, so Vivian can add it later by dropping a file into `images/` and changing the path.
 - **Blocks, not pages.** Build pages from small, reusable content blocks (hero, text section, image or image grid, project card, call-to-action band). Pages and case studies choose and order blocks; blocks never contain Vivian's copy. This keeps the door open for a later no-code editor (Section 5, Later) and for reusing the blocks on client sites.
 

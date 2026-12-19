@@ -17,3 +17,8 @@ One line per decision: date, decision, why. Newest at the bottom.
 | 2026-12-19 | Panels are solid white, not see-through. | The CV uses white panels, and text contrast stays reliable over the dark parts of the watercolour. |
 | 2026-12-19 | A test checks that the text colour tokens meet WCAG AA (4.5:1) on white. | When the Figma design changes the colours, the check fails before a hard-to-read colour goes live. |
 | 2026-12-19 | Section labels are written as normal words; letter-spacing, capitals and the colon come from CSS. | Screen readers read "Contact", not "C O N T A C T". |
+| 2026-12-19 | Project markdown is compiled by a small Vite plugin of our own (marked + yaml + zod), not a markdown framework. | Validation happens at build time with clear messages, and the output stays a plain static site. |
+| 2026-12-19 | New front matter fields: `coverAlt`, `timeline`, `draft`. | Alt text is required for every image; the case study header needs a time range; drafts let unfinished projects wait without showing on the live site. |
+| 2026-12-19 | Images with the path `TODO` render as placeholder boxes. | Vivian adds the images later; pages can ship before them. |
+| 2026-12-19 | `fi.md` only needs the fields it changes; the rest comes from `en.md`. | Translating a page should not mean copying every field. |
+| 2026-12-19 | Projects with no content yet (Kauppojen Kajaani, Finnhouse, flower shop, sport app, BUBA, Wordle) are drafts. Jylhäsauma has no folder yet. | Keeps empty TODO cards off the live site. Jylhäsauma's year is not known. |
