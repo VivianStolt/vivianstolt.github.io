@@ -110,6 +110,14 @@ describe('the project template', () => {
   })
 })
 
+describe('the Finnish project template', () => {
+  it('is valid as a translation', () => {
+    const template = path.join(ROOT, 'src', 'content', 'projects', '_template', 'fi.md')
+    const copy = path.join(ROOT, 'src', 'content', 'projects', 'my-project', 'fi.md')
+    expect(() => parseProjectFile(fs.readFileSync(template, 'utf8'), copy)).not.toThrow()
+  })
+})
+
 describe('checkAllProjects', () => {
   it('finds no problems in the real project folders', () => {
     expect(checkAllProjects(path.join(ROOT, 'src', 'content', 'projects'))).toEqual([])

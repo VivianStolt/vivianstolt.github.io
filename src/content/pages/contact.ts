@@ -27,4 +27,13 @@ export const contact: Localized<ContactContent> = {
     githubText: 'Code from my projects',
     dribbbleText: 'Design shots',
   },
+  fi: {
+    title: 'Yhteystiedot',
+    intro: ['Helpoiten tavoitat minut sähköpostilla.', 'Asun Espoossa.'],
+    emailLabel: 'Sähköposti',
+    elsewhereLabel: 'Muualla',
+    linkedinText: 'Työhistoria',
+    githubText: 'Koodia projekteistani',
+    dribbbleText: 'Design-töitä',
+  },
 }

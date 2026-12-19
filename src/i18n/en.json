@@ -47,5 +47,6 @@
   "caseStudy.confidential": "This project is confidential. This page shows the process only, without designs, screenshots or data.",
   "caseStudy.notTranslated": "This page has not been translated into Finnish yet, so it is shown in English.",
   "caseStudy.draftNotice": "Draft: only visible on your own computer, not on the live site.",
-  "caseStudy.notFound": "Project not found"
+  "caseStudy.notFound": "Project not found",
+  "site.location": "Espoo, Finland"
 }

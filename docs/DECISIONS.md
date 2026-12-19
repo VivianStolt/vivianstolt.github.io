@@ -33,3 +33,5 @@ One line per decision: date, decision, why. Newest at the bottom.
 | 2026-12-19 | The CV download button is hidden until `cvUrl` is set. | The current CV PDF contains a phone number and references, which stay off the site. |
 | 2026-12-19 | The career break has no year in the timeline ("After graduating"). | Its exact dates are not in the facts list. |
 | 2026-12-19 | Photo on the About page only; the front page hero is text only. New square photo replaces the CV crop. | Vivian's choice. |
+| 2026-12-19 | Page texts translated now; case studies stay English until Vivian writes `fi.md` files. | Page texts are short and built from the facts list; case studies are in her own voice and are her call. |
+| 2026-12-19 | `npm run translations` reports gaps instead of failing the build. | Missing Finnish is allowed (English fallback); the report just makes the gaps visible. |

@@ -39,10 +39,9 @@ describe('Language switch', () => {
     expect(screen.getByRole('button', { name: 'Suomi' }).getAttribute('aria-pressed')).toBe('true')
   })
 
-  it('falls back to English when a Finnish string is missing', () => {
+  it('keeps brand names such as GitHub in Finnish', () => {
     renderAt('/')
     fireEvent.click(screen.getByRole('button', { name: 'Suomi' }))
-    // fi.json has no "footer.github", so the English word is used.
     expect(screen.getByRole('link', { name: /GitHub/ })).toBeTruthy()
   })
 })

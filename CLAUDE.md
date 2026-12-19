@@ -48,7 +48,7 @@ Later the site gets its own case study, "How I built this site with AI", based o
 - **Repo setup:** on GitHub Free, Pages only works from a public repo. Plan: rename the old private repo (for example `portfolio-old`) and keep it private, then create a new public `vivianstolt.github.io`. Vivian does the rename herself; never delete, rename or change visibility of a repo without her explicit OK.
 - No database and no backend in v1. Project content lives in Markdown files in the repo, not in SQLite.
 - Routing: hash router or a 404 redirect, so deep links work on GitHub Pages.
-- **Bilingual from the start (EN + FI).** English is the default and is written first. Put all UI strings and content in per-language files, plus a language switch. Finnish content may be filled in later: fall back to English where Finnish is missing.
+- **Bilingual from the start (EN + FI).** English is the default and is written first. `npm run translations` lists what is not yet in Finnish; `HOW_TO_ADD_A_TRANSLATION.md` explains where each kind of text lives. Put all UI strings and content in per-language files, plus a language switch. Finnish content may be filled in later: fall back to English where Finnish is missing.
 
 ## 4. Content model: adding projects without code
 
@@ -204,10 +204,10 @@ Vivian will design her own look in Figma later. **Until then the site uses the l
 - When she shares her Figma design or a screenshot, match it exactly.
 
 ## 10. Definition of done for v1
-- [ ] Home, Projects, Case study template, About, Contact work in EN, with FI fallback.
+- [x] Home, Projects, Case study template, About, Contact work in EN, with FI fallback.
 - [ ] Kongsberg and Racetrack case studies complete, with Vivian's approved text and images.
-- [ ] Adding a project means adding a folder only, and `HOW_TO_ADD_A_PROJECT.md` explains it.
+- [x] Adding a project means adding a folder only, and `HOW_TO_ADD_A_PROJECT.md` explains it.
 - [ ] New public repo `vivianstolt.github.io`; deployed through GitHub Actions; checks run on every pull request.
-- [ ] `BUILD_NOTES.md`, `docs/DECISIONS.md`, `HOW_TO_ADD_A_PROJECT.md` and `HOW_TO_ADD_A_TRANSLATION.md` exist and are up to date.
+- [x] `BUILD_NOTES.md`, `docs/DECISIONS.md`, `HOW_TO_ADD_A_PROJECT.md` and `HOW_TO_ADD_A_TRANSLATION.md` exist and are up to date.
 - [ ] Responsive, accessible, Lighthouse 90+.
 - [ ] No Kongsberg data or designs anywhere on the site.

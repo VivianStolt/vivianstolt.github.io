@@ -5,7 +5,6 @@
 export const site = {
   name: 'Vivian Stolt',
   roleLine: 'UX/UI Web Developer',
-  location: 'Espoo, Finland',
   contact: {
     email: 'vivianstolt@outlook.com',
     linkedin: 'https://www.linkedin.com/in/vivianstolt',

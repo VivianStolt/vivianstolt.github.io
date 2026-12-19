@@ -80,3 +80,16 @@ One short entry per step: what Vivian asked, what was built, what she changed or
   - Tests for both pages, including one that checks the phone number never appears.
 - **Left out on purpose:** the "Download my CV" button stays hidden until there is a CV PDF without the phone number and references (both stay off the site).
 - **Vivian changed or rejected:** gave a new, square photo for the About page and asked to take the photo off the front page. Done: the new photo is an 800 × 800 WebP (33 kB); the front page hero is text only.
+
+## Step 7: Finnish version (2026-12-19)
+- **Asked:** start step 7 (Finnish skeleton and translation how-to).
+- **Built:**
+  - Every UI string now has a Finnish version in `src/i18n/fi.json` (brand names such as GitHub stay as they are). The footer place name is now a string too ("Espoo, Finland" / "Espoo").
+  - Finnish drafts of the front page, About and Contact texts, in the `fi` part of each file in `src/content/pages/`.
+  - `src/content/projects/_template/fi.md`: a Finnish project template that only needs the fields that change.
+  - `npm run translations`: lists what is not yet in Finnish (UI strings, page texts, projects). It only reports and never fails.
+  - `HOW_TO_ADD_A_TRANSLATION.md`.
+  - Tests: the Finnish pages render in Finnish, every UI string is translated, and the Finnish template is valid.
+- **Not translated yet:** the case studies. Finnish visitors see them in English with a note; adding `fi.md` to a project folder translates it.
+- **Please check:** the Finnish texts are Claude's translation of the English; read them in your own voice.
+- **Vivian changed or rejected:** _(fill in after review)_

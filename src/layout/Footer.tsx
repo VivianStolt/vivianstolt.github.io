@@ -32,7 +32,7 @@ export function Footer() {
           ))}
         </ul>
         <p className={styles.small}>
-          © {YEAR} {site.name} · {site.location}
+          © {YEAR} {site.name} · {t('site.location')}
         </p>
       </div>
     </footer>

@@ -31,4 +31,18 @@ export const home: Localized<HomeContent> = {
     ctaText: 'I design and build websites for small businesses and associations, from Figma to launch.',
     ctaAction: 'Get in touch',
   },
+  fi: {
+    intro: [
+      'Olen UX/UI-suunnittelija ja web-kehittäjä Espoosta. Olen parhaimmillani käyttäjien ja koodin välissä.',
+      'Olen vienyt järjestelmän, jota kukaan ei ollut vielä käyttänyt, kenttähaastatteluista Norjan satamissa Figma-käyttöliittymään. Olen johtanut suunnittelua kymmenen hengen insinööritiimissä, jonka projekti päättyi patenttiin, ja toteuttanut asiakkaille verkkosivuja Figmasta julkaisuun asti.',
+      'Olen valmistunut Aalto-yliopistosta muotoilun maisteriksi (Collaborative and Industrial Design) ja opiskelen ohjelmistokehitystä Hive Helsingissä. Koska koodaan joka päivä, suunnittelen toteutus mielessä ja pysyn mukana, kun asioita rakennetaan.',
+    ],
+    primaryAction: 'Katso projektini',
+    secondaryAction: 'Minusta',
+    featuredLabel: 'Nostetut projektit',
+    allProjects: 'Kaikki projektit',
+    ctaTitle: 'Tarvitsetko verkkosivut?',
+    ctaText: 'Suunnittelen ja rakennan verkkosivuja pienyrityksille ja yhdistyksille, Figmasta julkaisuun asti.',
+    ctaAction: 'Ota yhteyttä',
+  },
 }
