@@ -22,3 +22,6 @@ One line per decision: date, decision, why. Newest at the bottom.
 | 2026-12-19 | Images with the path `TODO` render as placeholder boxes. | Vivian adds the images later; pages can ship before them. |
 | 2026-12-19 | `fi.md` only needs the fields it changes; the rest comes from `en.md`. | Translating a page should not mean copying every field. |
 | 2026-12-19 | Projects with no content yet (Kauppojen Kajaani, Finnhouse, flower shop, sport app, BUBA, Wordle) are drafts. Jylhäsauma has no folder yet. | Keeps empty TODO cards off the live site. Jylhäsauma's year is not known. |
+| 2026-12-19 | The Projects filter is stored in the address (`?type=code`). | A filtered list can be linked to, and the back button works. |
+| 2026-12-19 | "On this page" links scroll with JavaScript instead of `#id` links. | The hash router already uses the `#` part of the address for pages. |
+| 2026-12-19 | Previous / next links follow the same order as the Projects page (`order`, then newest). | One order to maintain. |

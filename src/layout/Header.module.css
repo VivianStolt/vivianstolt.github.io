@@ -74,12 +74,12 @@
 
 .navLink:hover {
   color: var(--color-accent);
-  background: rgb(7 89 170 / 0.08);
+  background: var(--color-accent-soft);
 }
 
 .active {
   color: var(--color-accent);
-  background: rgb(7 89 170 / 0.1);
+  background: var(--color-accent-soft);
 }
 
 @media (max-width: 40rem) {

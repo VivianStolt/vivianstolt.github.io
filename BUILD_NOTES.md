@@ -41,4 +41,16 @@ One short entry per step: what Vivian asked, what was built, what she changed or
 - **Added to the schema:** `coverAlt`, `timeline` and `draft` (see `docs/DECISIONS.md`).
 - **Not built yet:** pages that show the projects (step 4).
 - **Caught by the new check while building:** a missing pair of quotes in the Racetrack front matter.
+- **Vivian changed or rejected:** nothing; she asked to push the branch.
+
+## Step 4: Projects page and case study template (2026-12-19)
+- **Asked:** start step 4.
+- **Built:**
+  - **Projects page** (`/#/projects`): all projects as cards (cover or placeholder, year, type, title, summary, up to four tools). An All / Design / Code filter; "Design + code" projects show under both. The filter is kept in the address (`/#/projects?type=code`), so a filtered list can be shared. The number of shown projects is announced to screen readers.
+  - **Case study page** (`/#/projects/<slug>`): header with role, team, timeline, client and tools; "View on GitHub" and "Try the demo" buttons only when `repo` / `demo` exist; notices for confidential projects, drafts and pages not yet in Finnish; an "On this page" list that stays beside the text on wide screens; previous / next project links.
+  - New blocks: `ProjectCard`, `ProjectGrid`, `Cover`, `Tag`, `TypeFilter`.
+  - Browser tab titles per page.
+  - Tests for both pages.
+- **Caught by the checks while building:** the grey "Image coming" text on the placeholder background was just under WCAG AA (4.49:1). The placeholder colour was made lighter.
+- **Checked:** desktop and 360 px, filter, "On this page" links, previous / next, no console errors.
 - **Vivian changed or rejected:** _(fill in after review)_

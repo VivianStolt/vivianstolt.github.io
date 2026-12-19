@@ -13,6 +13,10 @@
   --color-surface: #ffffff;
   --color-border: #d9e4ef;
   --color-focus: #0759aa;
+  --color-accent-soft: #e6eff8;
+  --color-placeholder: #f2f6fa;
+  --color-placeholder-border: #a9c0d8;
+  --color-todo: #fff1a8;
   --color-page-fallback: #f4f8fc;
 
   /* Background image (the watercolour from the CV) */
@@ -57,6 +61,7 @@
 
   /* Panels: the white rounded boxes over the watercolour */
   --panel-shadow: 0 6px 24px rgb(7 89 170 / 0.12), 0 1px 3px rgb(57 55 55 / 0.08);
+  --panel-shadow-hover: 0 10px 32px rgb(7 89 170 / 0.2), 0 2px 4px rgb(57 55 55 / 0.1);
   --panel-padding: clamp(var(--space-4), 3vw, var(--space-6));
 
   /* Layout */

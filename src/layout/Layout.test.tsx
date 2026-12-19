@@ -1,18 +1,6 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
+import { cleanup, fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { AppRoutes } from '../AppRoutes.tsx'
-import { LanguageProvider } from '../i18n/LanguageContext.tsx'
-
-function renderAt(path: string) {
-  return render(
-    <LanguageProvider>
-      <MemoryRouter initialEntries={[path]}>
-        <AppRoutes />
-      </MemoryRouter>
-    </LanguageProvider>,
-  )
-}
+import { renderAt } from '../test/renderApp.tsx'
 
 beforeEach(() => localStorage.clear())
 afterEach(cleanup)

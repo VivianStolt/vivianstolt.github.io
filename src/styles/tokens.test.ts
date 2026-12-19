@@ -30,6 +30,9 @@ const PAIRS: [foreground: string, background: string][] = [
   ['color-accent', 'color-surface'],
   ['color-accent-hover', 'color-surface'],
   ['color-surface', 'color-accent'],
+  ['color-text', 'color-accent-soft'],
+  ['color-text-muted', 'color-placeholder'],
+  ['color-text', 'color-todo'],
 ]
 
 describe('design tokens', () => {
