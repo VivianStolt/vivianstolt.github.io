@@ -25,3 +25,6 @@ One line per decision: date, decision, why. Newest at the bottom.
 | 2026-12-19 | The Projects filter is stored in the address (`?type=code`). | A filtered list can be linked to, and the back button works. |
 | 2026-12-19 | "On this page" links scroll with JavaScript instead of `#id` links. | The hash router already uses the `#` part of the address for pages. |
 | 2026-12-19 | Previous / next links follow the same order as the Projects page (`order`, then newest). | One order to maintain. |
+| 2026-12-19 | Page text (front page now, About and Contact next) lives in typed files in `src/content/pages/`, with an `en` part and an optional `fi` part. | Keeps copy out of components, lets TypeScript catch missing text, and allows images to be imported next to the text. |
+| 2026-12-19 | "Need a website?" links to Contact for now. | The Services page is a later step; the link moves there when it exists. |
+| 2026-12-19 | Featured projects in a 2 × 2 grid. | Four cards in an automatic grid left one card alone on its own row. |

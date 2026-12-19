@@ -77,36 +77,6 @@
   margin-top: var(--space-5);
 }
 
-.button,
-.buttonSecondary {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 var(--space-5);
-  border-radius: var(--radius-pill);
-  border: 2px solid var(--color-accent);
-  font-weight: var(--font-weight-bold);
-  text-decoration: none;
-}
-
-.button {
-  background: var(--color-accent);
-  color: var(--color-surface);
-}
-
-.button:hover {
-  background: var(--color-accent-hover);
-  border-color: var(--color-accent-hover);
-  color: var(--color-surface);
-}
-
-.buttonSecondary {
-  background: var(--color-surface);
-}
-
-.buttonSecondary:hover {
-  background: var(--color-accent-soft);
-}
 
 .notice {
   margin: var(--space-5) 0 0;

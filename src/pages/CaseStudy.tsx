@@ -1,5 +1,6 @@
 import type { MouseEvent } from 'react'
 import { Link, useParams } from 'react-router'
+import { ButtonLink } from '../blocks/ButtonLink.tsx'
 import { Cover } from '../blocks/Cover.tsx'
 import { Panel } from '../blocks/Panel.tsx'
 import { SectionLabel } from '../blocks/SectionLabel.tsx'
@@ -83,16 +84,14 @@ export function CaseStudy() {
         {(project.repo || project.demo) && (
           <div className={styles.actions}>
             {project.repo && (
-              <a className={styles.button} href={project.repo} target="_blank" rel="noopener noreferrer">
+              <ButtonLink href={project.repo} newTabLabel={t('footer.opensNewTab')}>
                 {t('caseStudy.viewOnGitHub')}
-                <span className="visually-hidden"> {t('footer.opensNewTab')}</span>
-              </a>
+              </ButtonLink>
             )}
             {project.demo && (
-              <a className={styles.buttonSecondary} href={project.demo} target="_blank" rel="noopener noreferrer">
+              <ButtonLink href={project.demo} variant="secondary" newTabLabel={t('footer.opensNewTab')}>
                 {t('caseStudy.tryDemo')}
-                <span className="visually-hidden"> {t('footer.opensNewTab')}</span>
-              </a>
+              </ButtonLink>
             )}
           </div>
         )}

@@ -1,0 +1,42 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.featured {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* The label sits on the watercolour here, so it gets its own white pill for contrast. */
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--panel-shadow);
+  padding: var(--space-2) var(--space-5);
+}
+
+.sectionHead h2 {
+  margin: 0;
+}
+
+.allLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.allLink:hover {
+  text-decoration: underline;
+}

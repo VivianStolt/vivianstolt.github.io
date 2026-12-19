@@ -53,4 +53,17 @@ One short entry per step: what Vivian asked, what was built, what she changed or
   - Tests for both pages.
 - **Caught by the checks while building:** the grey "Image coming" text on the placeholder background was just under WCAG AA (4.49:1). The placeholder colour was made lighter.
 - **Checked:** desktop and 360 px, filter, "On this page" links, previous / next, no console errors.
+- **Vivian changed or rejected:** nothing; she asked to push the branch.
+
+## Step 5: Front page (2026-12-19)
+- **Asked:** start step 5.
+- **Built:**
+  - **Hero**: the CV photo on the left (as in the CV), "UX/UI Web Developer", her name and a three-paragraph intro, then "See my projects" and "About me" buttons. The intro is adapted from the CV summary and names both "UX/UI designer" and "web developer", so recruiters searching for either find it.
+  - **Featured projects**: Kongsberg, Racetrack, Literary Lions Forum and Wärtsilä as a 2 × 2 grid, with an "All projects" link. The radial wheel is still a later step.
+  - **"Need a website?"** band at the end, linking to Contact until a Services page exists.
+  - The front page text lives in `src/content/pages/home.ts` (English now, Finnish can be added there).
+  - The CV photo as a 27 kB WebP in `src/content/pages/images/`.
+  - New blocks: `Hero`, `CtaBand`, `ButtonLink` (the case study buttons now use it too).
+  - Tests for the front page.
+- **Changed while checking:** the four cards sat in a 3 + 1 layout, so the featured grid became 2 × 2; the photo was made smaller on phones so the name shows on the first screen.
 - **Vivian changed or rejected:** _(fill in after review)_
