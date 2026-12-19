@@ -1,0 +1,11 @@
+/* Global base styles. Design tokens and the CV look arrive in step 2. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
