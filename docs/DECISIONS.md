@@ -12,3 +12,8 @@ One line per decision: date, decision, why. Newest at the bottom.
 | 2026-12-19 | Step 1 committed straight to `main`; every later step goes through a branch and a pull request. | A pull request needs an existing `main` branch to merge into. |
 | 2026-12-19 | Lint with oxlint instead of ESLint. | It is the linter the current Vite template ships with and it is much faster. The checks are the same kind (lint rules for React and TypeScript), and ESLint can be swapped in later. |
 | 2026-12-19 | Tests with Vitest + Testing Library (jsdom). | Same config as Vite, so no extra build setup. |
+| 2026-12-19 | Hash routing (`/#/about`). | GitHub Pages has no server to send every URL to the app; hash links always work, including deep links. |
+| 2026-12-19 | Fonts self-hosted with Fontsource, not loaded from Google Fonts. | Faster, works offline, and no visitor data goes to Google. |
+| 2026-12-19 | Panels are solid white, not see-through. | The CV uses white panels, and text contrast stays reliable over the dark parts of the watercolour. |
+| 2026-12-19 | A test checks that the text colour tokens meet WCAG AA (4.5:1) on white. | When the Figma design changes the colours, the check fails before a hard-to-read colour goes live. |
+| 2026-12-19 | Section labels are written as normal words; letter-spacing, capitals and the colon come from CSS. | Screen readers read "Contact", not "C O N T A C T". |

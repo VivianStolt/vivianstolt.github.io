@@ -9,5 +9,7 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: 'jsdom',
+    // Let tests read tokens.css as text (the contrast test). Other CSS stays off in tests.
+    css: { include: [/tokens\.css/] },
   },
 })

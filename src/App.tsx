@@ -1,10 +1,15 @@
-// Step 1 placeholder. Layout, routing and real pages arrive in the next steps.
+import { HashRouter } from 'react-router'
+import { AppRoutes } from './AppRoutes.tsx'
+import { LanguageProvider } from './i18n/LanguageContext.tsx'
+
+// HashRouter (URLs like /#/projects) so deep links work on GitHub Pages without a server.
 function App() {
   return (
-    <main>
-      <h1>Vivian Stolt</h1>
-      <p>UX/UI Web Developer. Portfolio coming soon.</p>
-    </main>
+    <LanguageProvider>
+      <HashRouter>
+        <AppRoutes />
+      </HashRouter>
+    </LanguageProvider>
   )
 }
 

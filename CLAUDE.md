@@ -42,7 +42,7 @@ Later the site gets its own case study, "How I built this site with AI", based o
 
 ## 3. Tech stack (Vivian's choice)
 
-- **React + TypeScript + Vite**, deployed to **GitHub Pages** with a GitHub Actions workflow. Node 24 in CI (`.nvmrc`); Node 22.12 or newer locally.
+- **React + TypeScript + Vite**, deployed to **GitHub Pages** with a GitHub Actions workflow. Node 24 in CI (`.nvmrc`); Node 22.22 or newer locally.
 - Static site only in v1. Vivian has used Node.js and Express, but GitHub Pages cannot run a server, so no backend now. Hosting may move to AWS later, so keep the build portable.
 - The existing private repo will be **rebuilt from scratch**. Do not reuse its code unless she asks.
 - **Repo setup:** on GitHub Free, Pages only works from a public repo. Plan: rename the old private repo (for example `portfolio-old`) and keep it private, then create a new public `vivianstolt.github.io`. Vivian does the rename herself; never delete, rename or change visibility of a repo without her explicit OK.

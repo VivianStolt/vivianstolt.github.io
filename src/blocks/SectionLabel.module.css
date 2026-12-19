@@ -1,0 +1,16 @@
+.label {
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-letter-spacing);
+  text-transform: uppercase;
+  color: var(--color-text);
+  margin: 0 0 var(--space-4);
+  line-height: var(--line-height-tight);
+}
+
+/* The colon is decoration only: the text after "/" is what screen readers announce (nothing). */
+.label::after {
+  content: ' :';
+  content: ' :' / '';
+}

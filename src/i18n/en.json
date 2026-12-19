@@ -1,0 +1,23 @@
+{
+  "skipToContent": "Skip to content",
+  "nav.label": "Main",
+  "nav.home": "Home",
+  "nav.projects": "Projects",
+  "nav.about": "About",
+  "nav.contact": "Contact",
+  "lang.label": "Language",
+  "lang.en": "EN",
+  "lang.fi": "FI",
+  "lang.en.full": "English",
+  "lang.fi.full": "Suomi",
+  "footer.contact": "Contact",
+  "footer.email": "Email",
+  "footer.linkedin": "LinkedIn",
+  "footer.github": "GitHub",
+  "footer.dribbble": "Dribbble",
+  "footer.opensNewTab": "(opens in a new tab)",
+  "page.comingSoon": "This page is being built.",
+  "notFound.title": "Page not found",
+  "notFound.body": "This page does not exist.",
+  "notFound.backHome": "Back to the front page"
+}

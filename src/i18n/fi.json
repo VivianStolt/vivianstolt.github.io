@@ -1,0 +1,16 @@
+{
+  "skipToContent": "Siirry sisältöön",
+  "nav.label": "Päävalikko",
+  "nav.home": "Etusivu",
+  "nav.projects": "Projektit",
+  "nav.about": "Minusta",
+  "nav.contact": "Yhteystiedot",
+  "lang.label": "Kieli",
+  "footer.contact": "Yhteystiedot",
+  "footer.email": "Sähköposti",
+  "footer.opensNewTab": "(avautuu uuteen välilehteen)",
+  "page.comingSoon": "Tätä sivua rakennetaan.",
+  "notFound.title": "Sivua ei löytynyt",
+  "notFound.body": "Tätä sivua ei ole olemassa.",
+  "notFound.backHome": "Takaisin etusivulle"
+}
