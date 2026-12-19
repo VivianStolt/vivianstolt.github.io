@@ -7,7 +7,6 @@
   margin: 0 auto;
   background: var(--color-surface);
   border-radius: var(--radius-lg);
-  box-shadow: var(--panel-shadow);
   padding: var(--panel-padding);
 }
 

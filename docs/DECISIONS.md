@@ -28,3 +28,4 @@ One line per decision: date, decision, why. Newest at the bottom.
 | 2026-12-19 | Page text (front page now, About and Contact next) lives in typed files in `src/content/pages/`, with an `en` part and an optional `fi` part. | Keeps copy out of components, lets TypeScript catch missing text, and allows images to be imported next to the text. |
 | 2026-12-19 | "Need a website?" links to Contact for now. | The Services page is a later step; the link moves there when it exists. |
 | 2026-12-19 | Featured projects in a 2 × 2 grid. | Four cards in an automatic grid left one card alone on its own row. |
+| 2026-12-19 | No shadows anywhere; clickable panels show a blue border (`--color-hover-border`) on hover. | Vivian's choice: a flatter look, closer to the CV. |

@@ -196,11 +196,11 @@ Every case study uses the same structure. Keep each section short; recruiters sk
 ## 9. Visual design
 
 Vivian will design her own look in Figma later. **Until then the site uses the look of her CV (decided 2026-12-19):**
-- **Background:** her blue watercolour image (`src/assets/background.webp`), with content on white, rounded panels with a soft shadow, as in the CV.
+- **Background:** her blue watercolour image (`src/assets/background.webp`), with content on white, rounded panels, as in the CV. **No shadows** (decided 2026-12-19): clickable panels such as project cards show a blue border on hover instead.
 - **Type:** headings in **DM Sans Bold**, section labels in letter-spaced capitals (as `S K I L L S :` in the CV, done with CSS `letter-spacing`, never with real spaces); body text in **Roboto** (Regular and Bold).
 - **Colours from the CV:** text `#393737`, accent blue `#0759AA` (headings, links, highlights), muted text `#706F6F`, panels white `#FFFFFF`. Check WCAG AA when combining them.
 - **Layout cue:** photo at the top left and a side column for skills, as in the CV, where it fits the page.
-- All of this lives in **design tokens** (colors, type scale, spacing, radius, shadow) in one file, so her Figma design can be applied by changing tokens, not components.
+- All of this lives in **design tokens** (colors, type scale, spacing, radius, borders) in one file, so her Figma design can be applied by changing tokens, not components.
 - When she shares her Figma design or a screenshot, match it exactly.
 
 ## 10. Definition of done for v1

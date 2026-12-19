@@ -66,4 +66,4 @@ One short entry per step: what Vivian asked, what was built, what she changed or
   - New blocks: `Hero`, `CtaBand`, `ButtonLink` (the case study buttons now use it too).
   - Tests for the front page.
 - **Changed while checking:** the four cards sat in a 3 + 1 layout, so the featured grid became 2 × 2; the photo was made smaller on phones so the name shows on the first screen.
-- **Vivian changed or rejected:** _(fill in after review)_
+- **Vivian changed or rejected:** asked to remove all shadows and to show a blue border on hover instead. Done: shadow tokens removed; project cards and previous / next links get a 2 px blue border on hover. CLAUDE.md, Section 9 updated.

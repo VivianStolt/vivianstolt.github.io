@@ -5,14 +5,13 @@
   height: 100%;
   background: var(--color-surface);
   border-radius: var(--radius-lg);
-  box-shadow: var(--panel-shadow);
+  border: var(--border-width) solid transparent;
   padding: var(--space-3);
-  transition: transform var(--duration-fast), box-shadow var(--duration-fast);
+  transition: border-color var(--duration-fast);
 }
 
 .card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--panel-shadow-hover);
+  border-color: var(--color-hover-border);
 }
 
 .card:focus-within {

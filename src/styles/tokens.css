@@ -59,9 +59,10 @@
   --radius-lg: 20px;
   --radius-pill: 999px;
 
-  /* Panels: the white rounded boxes over the watercolour */
-  --panel-shadow: 0 6px 24px rgb(7 89 170 / 0.12), 0 1px 3px rgb(57 55 55 / 0.08);
-  --panel-shadow-hover: 0 10px 32px rgb(7 89 170 / 0.2), 0 2px 4px rgb(57 55 55 / 0.1);
+  /* Panels: the white rounded boxes over the watercolour. No shadows (Vivian's choice):
+     clickable panels show a blue border on hover instead. */
+  --border-width: 2px;
+  --color-hover-border: var(--color-accent);
   --panel-padding: clamp(var(--space-4), 3vw, var(--space-6));
 
   /* Layout */
