@@ -1,0 +1,95 @@
+/* Phones: one column in reading order. The column wrappers step aside (display: contents). */
+.columns {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.side,
+.main {
+  display: contents;
+}
+
+.photo { order: 1; }
+.story { order: 2; }
+.timeline { order: 3; }
+.skills { order: 4; }
+.publications { order: 5; }
+.languages { order: 6; }
+
+/* Wide screens: the CV layout, a side column and a main column. */
+@media (min-width: 60rem) {
+  .columns {
+    display: grid;
+    grid-template-columns: 19rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .side,
+  .main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+}
+
+.photo {
+  padding: var(--space-3);
+}
+
+.image {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 59.99rem) {
+  .photo {
+    align-self: flex-start;
+    width: min(100%, 13rem);
+  }
+}
+
+.cv {
+  margin-top: var(--space-3);
+  display: flex;
+  justify-content: center;
+}
+
+.story p {
+  max-width: 42rem;
+}
+
+.story p:last-child {
+  margin-bottom: 0;
+}
+
+.plainList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.plainList li + li {
+  margin-top: var(--space-1);
+}
+
+.projectLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.projectLink:hover {
+  text-decoration: underline;
+}
+
+.todo {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-sm);
+}

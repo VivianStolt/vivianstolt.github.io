@@ -1,0 +1,62 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.intro {
+  max-width: 36rem;
+}
+
+.intro:last-of-type {
+  margin-bottom: var(--space-6);
+}
+
+.email {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-bold);
+  font-size: clamp(1.25rem, 4vw, 2rem);
+  overflow-wrap: anywhere;
+  padding: var(--space-1) 0;
+}
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-4);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  height: 100%;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: var(--border-width) solid transparent;
+  padding: var(--space-5);
+  text-decoration: none;
+  color: var(--color-text);
+  transition: border-color var(--duration-fast);
+}
+
+.card:hover {
+  border-color: var(--color-hover-border);
+  color: var(--color-text);
+}
+
+.cardName {
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--text-lg);
+  color: var(--color-accent);
+}
+
+.cardText {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}

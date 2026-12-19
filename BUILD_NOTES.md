@@ -67,3 +67,16 @@ One short entry per step: what Vivian asked, what was built, what she changed or
   - Tests for the front page.
 - **Changed while checking:** the four cards sat in a 3 + 1 layout, so the featured grid became 2 × 2; the photo was made smaller on phones so the name shows on the first screen.
 - **Vivian changed or rejected:** asked to remove all shadows and to show a blue border on hover instead. Done: shadow tokens removed; project cards and previous / next links get a 2 px blue border on hover. CLAUDE.md, Section 9 updated.
+
+## Step 6: About and Contact (2026-12-19)
+- **Asked:** start step 6.
+- **Built:**
+  - **About** (`/#/about`), laid out like the CV: the photo, skills (Design and Code) and languages in a side column; the story, the timeline "From industrial design to code" and publications in the main column. On phones the panels stack in reading order: photo, story, timeline, skills, publications, languages.
+  - The timeline links Wärtsilä and Kongsberg to their case studies.
+  - **Contact** (`/#/contact`): the email as a large mailto link, and cards for LinkedIn, GitHub and Dribbble with a blue border on hover.
+  - The text lives in `src/content/pages/about.ts` and `contact.ts`. The photo moved to `src/content/pages/photo.ts` so both pages share it.
+  - New blocks: `Timeline`, `TagGroup`, `PublicationList`. `Panel` now passes on attributes such as `aria-labelledby`, so screen readers get section names.
+  - The temporary placeholder page is gone: every page in the menu now has real content.
+  - Tests for both pages, including one that checks the phone number never appears.
+- **Left out on purpose:** the "Download my CV" button stays hidden until there is a CV PDF without the phone number and references (both stay off the site).
+- **Vivian changed or rejected:** _(fill in after review)_

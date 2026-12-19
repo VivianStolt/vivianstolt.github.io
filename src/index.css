@@ -100,3 +100,11 @@ img {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* [TODO: ...] notes while drafting: easy to spot before publishing. */
+mark.todo {
+  background: var(--color-todo);
+  color: var(--color-text);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-sm);
+}

@@ -29,3 +29,6 @@ One line per decision: date, decision, why. Newest at the bottom.
 | 2026-12-19 | "Need a website?" links to Contact for now. | The Services page is a later step; the link moves there when it exists. |
 | 2026-12-19 | Featured projects in a 2 × 2 grid. | Four cards in an automatic grid left one card alone on its own row. |
 | 2026-12-19 | No shadows anywhere; clickable panels show a blue border (`--color-hover-border`) on hover. | Vivian's choice: a flatter look, closer to the CV. |
+| 2026-12-19 | About uses the CV's two-column layout on wide screens and a reading-order stack on phones. | Matches the CV, and on a phone the story comes before the long skills list. |
+| 2026-12-19 | The CV download button is hidden until `cvUrl` is set. | The current CV PDF contains a phone number and references, which stay off the site. |
+| 2026-12-19 | The career break has no year in the timeline ("After graduating"). | Its exact dates are not in the facts list. |

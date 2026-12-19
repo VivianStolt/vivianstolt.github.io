@@ -1,0 +1,17 @@
+.group + .group {
+  margin-top: var(--space-5);
+}
+
+.label {
+  font-size: var(--text-base);
+  margin: 0 0 var(--space-3);
+}
+
+.tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

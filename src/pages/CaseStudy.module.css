@@ -202,12 +202,6 @@
   text-transform: uppercase;
 }
 
-.prose :global(mark.todo) {
-  background: var(--color-todo);
-  color: var(--color-text);
-  padding: 0 var(--space-1);
-  border-radius: var(--radius-sm);
-}
 
 /* Previous / next */
 .pager {

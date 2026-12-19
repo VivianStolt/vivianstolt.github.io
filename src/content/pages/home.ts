@@ -3,7 +3,6 @@
  * Edit the words here; the layout lives in src/pages/Home.tsx.
  * Finnish: fill in the `fi` part (anything left out is shown in English).
  */
-import photo from './images/vivian.webp'
 import type { Localized } from './localized.ts'
 
 export type HomeContent = {
@@ -17,9 +16,6 @@ export type HomeContent = {
   ctaText: string
   ctaAction: string
 }
-
-/** The CV photo; 615 x 820 px. */
-export const homePhoto = { src: photo, width: 615, height: 820 }
 
 export const home: Localized<HomeContent> = {
   en: {

@@ -4,8 +4,9 @@ import { CtaBand } from '../blocks/CtaBand.tsx'
 import { Hero } from '../blocks/Hero.tsx'
 import { ProjectGrid } from '../blocks/ProjectGrid.tsx'
 import { SectionLabel } from '../blocks/SectionLabel.tsx'
-import { home, homePhoto } from '../content/pages/home.ts'
+import { home } from '../content/pages/home.ts'
 import { localize } from '../content/pages/localized.ts'
+import { profilePhoto } from '../content/pages/photo.ts'
 import { getFeaturedProjects } from '../content/projects.ts'
 import { site } from '../content/site.ts'
 import { useLanguage } from '../i18n/useLanguage.ts'
@@ -26,7 +27,7 @@ export function Home() {
         eyebrow={site.roleLine}
         title={site.name}
         paragraphs={content.intro}
-        image={{ ...homePhoto, alt: content.photoAlt }}
+        image={{ ...profilePhoto, alt: content.photoAlt }}
         actions={
           <>
             <ButtonLink to="/projects">{content.primaryAction}</ButtonLink>
