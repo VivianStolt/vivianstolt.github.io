@@ -1,6 +1,5 @@
 import { cleanup, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { home } from '../content/pages/home.ts'
 import { localize } from '../content/pages/localized.ts'
 import { renderAt } from '../test/renderApp.tsx'
 
@@ -8,11 +7,11 @@ beforeEach(() => localStorage.clear())
 afterEach(cleanup)
 
 describe('Home page', () => {
-  it('introduces Vivian with her name, role line and photo', () => {
+  it('introduces Vivian with her name and role line, without a photo', () => {
     renderAt('/')
     expect(screen.getByRole('heading', { level: 1, name: 'Vivian Stolt' })).toBeTruthy()
     expect(screen.getAllByText('UX/UI Web Developer').length).toBeGreaterThan(0)
-    expect(screen.getByRole('img', { name: home.en.photoAlt })).toBeTruthy()
+    expect(screen.queryByRole('img', { name: /Vivian Stolt/ })).toBeNull()
   })
 
   it('shows the four featured projects in order', () => {

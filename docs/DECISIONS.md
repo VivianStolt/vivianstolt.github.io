@@ -32,3 +32,4 @@ One line per decision: date, decision, why. Newest at the bottom.
 | 2026-12-19 | About uses the CV's two-column layout on wide screens and a reading-order stack on phones. | Matches the CV, and on a phone the story comes before the long skills list. |
 | 2026-12-19 | The CV download button is hidden until `cvUrl` is set. | The current CV PDF contains a phone number and references, which stay off the site. |
 | 2026-12-19 | The career break has no year in the timeline ("After graduating"). | Its exact dates are not in the facts list. |
+| 2026-12-19 | Photo on the About page only; the front page hero is text only. New square photo replaces the CV crop. | Vivian's choice. |

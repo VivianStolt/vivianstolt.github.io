@@ -104,7 +104,7 @@ Vivian must be able to add a new project page without touching components.
 - Vivian Stolt, Espoo, Finland. Email: vivianstolt@outlook.com. LinkedIn: linkedin.com/in/vivianstolt. GitHub: github.com/VivianStolt. Dribbble: dribbble.com/Viviangel.
 - Role line: **UX/UI Web Developer**. MA in Collaborative and Industrial Design (UX/UI focus), Aalto University, 2021–2023. Software engineering student at Hive Helsinki since April 2026 (project-based, peer-to-peer; no teachers).
 - Languages: Finnish (native), English (excellent).
-- **Photo:** the photo from her CV may be used on the site (About, and the home hero if it fits).
+- **Photo:** her square photo (`src/content/pages/images/vivian.webp`) is used on the About page only. Not on the front page (her choice, 2026-12-19).
 - **Not on the site:** her phone number and her CV references (names and contact details of referees).
 
 **UX skills she has practised:** user research (on-site interviews, field studies, usability testing with real users), user profiles and experience goals, journey mapping, user flows and wireframes, writing specifications and requirements, Figma prototyping, Figma components, variants and design systems, Double Diamond, facilitating workshops, brainstorming sessions and design sprints.
