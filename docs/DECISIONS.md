@@ -12,3 +12,30 @@ One line per decision: date, decision, why. Newest at the bottom.
 | 2026-12-19 | Step 1 committed straight to `main`; every later step goes through a branch and a pull request. | A pull request needs an existing `main` branch to merge into. |
 | 2026-12-19 | Lint with oxlint instead of ESLint. | It is the linter the current Vite template ships with and it is much faster. The checks are the same kind (lint rules for React and TypeScript), and ESLint can be swapped in later. |
 | 2026-12-19 | Tests with Vitest + Testing Library (jsdom). | Same config as Vite, so no extra build setup. |
+| 2026-12-19 | Hash routing (`/#/about`). | GitHub Pages has no server to send every URL to the app; hash links always work, including deep links. |
+| 2026-12-19 | Fonts self-hosted with Fontsource, not loaded from Google Fonts. | Faster, works offline, and no visitor data goes to Google. |
+| 2026-12-19 | Panels are solid white, not see-through. | The CV uses white panels, and text contrast stays reliable over the dark parts of the watercolour. |
+| 2026-12-19 | A test checks that the text colour tokens meet WCAG AA (4.5:1) on white. | When the Figma design changes the colours, the check fails before a hard-to-read colour goes live. |
+| 2026-12-19 | Section labels are written as normal words; letter-spacing, capitals and the colon come from CSS. | Screen readers read "Contact", not "C O N T A C T". |
+| 2026-12-19 | Project markdown is compiled by a small Vite plugin of our own (marked + yaml + zod), not a markdown framework. | Validation happens at build time with clear messages, and the output stays a plain static site. |
+| 2026-12-19 | New front matter fields: `coverAlt`, `timeline`, `draft`. | Alt text is required for every image; the case study header needs a time range; drafts let unfinished projects wait without showing on the live site. |
+| 2026-12-19 | Images with the path `TODO` render as placeholder boxes. | Vivian adds the images later; pages can ship before them. |
+| 2026-12-19 | `fi.md` only needs the fields it changes; the rest comes from `en.md`. | Translating a page should not mean copying every field. |
+| 2026-12-19 | Projects with no content yet (Kauppojen Kajaani, Finnhouse, flower shop, sport app, BUBA, Wordle) are drafts. Jylhäsauma has no folder yet. | Keeps empty TODO cards off the live site. Jylhäsauma's year is not known. |
+| 2026-12-19 | The Projects filter is stored in the address (`?type=code`). | A filtered list can be linked to, and the back button works. |
+| 2026-12-19 | "On this page" links scroll with JavaScript instead of `#id` links. | The hash router already uses the `#` part of the address for pages. |
+| 2026-12-19 | Previous / next links follow the same order as the Projects page (`order`, then newest). | One order to maintain. |
+| 2026-12-19 | Page text (front page now, About and Contact next) lives in typed files in `src/content/pages/`, with an `en` part and an optional `fi` part. | Keeps copy out of components, lets TypeScript catch missing text, and allows images to be imported next to the text. |
+| 2026-12-19 | "Need a website?" links to Contact for now. | The Services page is a later step; the link moves there when it exists. |
+| 2026-12-19 | Featured projects in a 2 × 2 grid. | Four cards in an automatic grid left one card alone on its own row. |
+| 2026-12-19 | No shadows anywhere; clickable panels show a blue border (`--color-hover-border`) on hover. | Vivian's choice: a flatter look, closer to the CV. |
+| 2026-12-19 | About uses the CV's two-column layout on wide screens and a reading-order stack on phones. | Matches the CV, and on a phone the story comes before the long skills list. |
+| 2026-12-19 | The CV download button is hidden until `cvUrl` is set. | The current CV PDF contains a phone number and references, which stay off the site. |
+| 2026-12-19 | The career break has no year in the timeline ("After graduating"). | Its exact dates are not in the facts list. |
+| 2026-12-19 | Photo on the About page only; the front page hero is text only. New square photo replaces the CV crop. | Vivian's choice. |
+| 2026-12-19 | Page texts translated now; case studies stay English until Vivian writes `fi.md` files. | Page texts are short and built from the facts list; case studies are in her own voice and are her call. |
+| 2026-12-19 | `npm run translations` reports gaps instead of failing the build. | Missing Finnish is allowed (English fallback); the report just makes the gaps visible. |
+| 2026-12-30 | The background picture can be stirred like ink: moving the mouse is enough, no button needed. Touch screens keep the still picture. The layout stays as it is. | Vivian's choices. On a phone, dragging scrolls the page. |
+| 2026-12-30 | The ink is our own small WebGL2 fluid simulation, with no new library. It moves the picture around instead of repainting colours. | The picture stays sharp and can flow back to exactly the original. About 3.5 kB, loaded on the first mouse move. |
+| 2026-12-30 | With reduced motion on, or without WebGL2, the background stays a still picture. | Some people feel unwell from moving backgrounds, and the page must work without the effect. |
+| 2026-12-30 | Changed: the ink effect runs for everyone with a mouse, also with reduced motion on. Without WebGL2 it is still a picture. | Vivian's choice. Nothing moves until the visitor moves the mouse. |

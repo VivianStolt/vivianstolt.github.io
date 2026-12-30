@@ -42,13 +42,13 @@ Later the site gets its own case study, "How I built this site with AI", based o
 
 ## 3. Tech stack (Vivian's choice)
 
-- **React + TypeScript + Vite**, deployed to **GitHub Pages** with a GitHub Actions workflow. Node 24 in CI (`.nvmrc`); Node 22.12 or newer locally.
+- **React + TypeScript + Vite**, deployed to **GitHub Pages** with a GitHub Actions workflow. Node 24 in CI (`.nvmrc`); Node 22.22 or newer locally.
 - Static site only in v1. Vivian has used Node.js and Express, but GitHub Pages cannot run a server, so no backend now. Hosting may move to AWS later, so keep the build portable.
 - The existing private repo will be **rebuilt from scratch**. Do not reuse its code unless she asks.
 - **Repo setup:** on GitHub Free, Pages only works from a public repo. Plan: rename the old private repo (for example `portfolio-old`) and keep it private, then create a new public `vivianstolt.github.io`. Vivian does the rename herself; never delete, rename or change visibility of a repo without her explicit OK.
 - No database and no backend in v1. Project content lives in Markdown files in the repo, not in SQLite.
 - Routing: hash router or a 404 redirect, so deep links work on GitHub Pages.
-- **Bilingual from the start (EN + FI).** English is the default and is written first. Put all UI strings and content in per-language files, plus a language switch. Finnish content may be filled in later: fall back to English where Finnish is missing.
+- **Bilingual from the start (EN + FI).** English is the default and is written first. `npm run translations` lists what is not yet in Finnish; `HOW_TO_ADD_A_TRANSLATION.md` explains where each kind of text lives. Put all UI strings and content in per-language files, plus a language switch. Finnish content may be filled in later: fall back to English where Finnish is missing.
 
 ## 4. Content model: adding projects without code
 
@@ -56,9 +56,11 @@ Vivian must be able to add a new project page without touching components.
 
 - One folder per project: `src/content/projects/<slug>/`, with `en.md`, optional `fi.md`, and an `images/` folder.
 - Front matter per project: `title`, `slug`, `type` (`design` | `code` | `both`), `year`, `role`, `team`, `tools` (list), `summary` (one sentence), `cover`, `featured` (bool), `order`.
+- Added in step 3: `coverAlt` (required when `cover` is an image, for alt text), `timeline` (optional, e.g. "Sep 2022 to May 2023") and `draft` (optional; drafts show in `npm run dev` but not on the live site).
 - Optional fields (add them to the schema now, even if empty): `skills` (list of design and tech skills used, for filtering and a later skills chart), `repo` (GitHub URL), `demo` (URL or video), `client` (name, only if Vivian allows it), `confidential` (bool: when true, the page must not show designs, screenshots or data).
 - `type: both` projects appear under both the Design and the Code filter.
 - A project appears in the list automatically when its folder exists. Write a short `HOW_TO_ADD_A_PROJECT.md` explaining this in plain words. Adding a project must also work from GitHub's web editor (copy a template folder, fill in, upload images, commit).
+- **Validation:** `build/markdownContent.ts` checks every project file against `src/content/schema.ts` at build start and fails with the file and field name. It also fails on a missing alt text, a missing image file, a slug that does not match its folder, and `# ` headings in the body.
 - **Image placeholders:** images are still missing. A missing image (path `TODO`) renders a visible placeholder frame that says what image is expected, so Vivian can add it later by dropping a file into `images/` and changing the path.
 - **Blocks, not pages.** Build pages from small, reusable content blocks (hero, text section, image or image grid, project card, call-to-action band). Pages and case studies choose and order blocks; blocks never contain Vivian's copy. This keeps the door open for a later no-code editor (Section 5, Later) and for reusing the blocks on client sites.
 
@@ -102,7 +104,7 @@ Vivian must be able to add a new project page without touching components.
 - Vivian Stolt, Espoo, Finland. Email: vivianstolt@outlook.com. LinkedIn: linkedin.com/in/vivianstolt. GitHub: github.com/VivianStolt. Dribbble: dribbble.com/Viviangel.
 - Role line: **UX/UI Web Developer**. MA in Collaborative and Industrial Design (UX/UI focus), Aalto University, 2021–2023. Software engineering student at Hive Helsinki since April 2026 (project-based, peer-to-peer; no teachers).
 - Languages: Finnish (native), English (excellent).
-- **Photo:** the photo from her CV may be used on the site (About, and the home hero if it fits).
+- **Photo:** her square photo (`src/content/pages/images/vivian.webp`) is used on the About page only. Not on the front page (her choice, 2026-12-19).
 - **Not on the site:** her phone number and her CV references (names and contact details of referees).
 
 **UX skills she has practised:** user research (on-site interviews, field studies, usability testing with real users), user profiles and experience goals, journey mapping, user flows and wireframes, writing specifications and requirements, Figma prototyping, Figma components, variants and design systems, Double Diamond, facilitating workshops, brainstorming sessions and design sprints.
@@ -194,18 +196,19 @@ Every case study uses the same structure. Keep each section short; recruiters sk
 ## 9. Visual design
 
 Vivian will design her own look in Figma later. **Until then the site uses the look of her CV (decided 2026-12-19):**
-- **Background:** her blue watercolour image (`src/assets/background.webp`), with content on white, rounded panels with a soft shadow, as in the CV.
+- **Background:** her blue watercolour image (`src/assets/background.webp`), with content on white, rounded panels, as in the CV. **No shadows** (decided 2026-12-19): clickable panels such as project cards show a blue border on hover instead.
+- **Ink effect (decided 2026-12-30):** moving the mouse stirs the background image like ink in water, and it heals back to the original (`src/background/`). Touch screens and browsers without WebGL2 keep the still image. The effect also runs for visitors who have reduced motion on (her choice). The feel is set with the `--ink-*` tokens.
 - **Type:** headings in **DM Sans Bold**, section labels in letter-spaced capitals (as `S K I L L S :` in the CV, done with CSS `letter-spacing`, never with real spaces); body text in **Roboto** (Regular and Bold).
 - **Colours from the CV:** text `#393737`, accent blue `#0759AA` (headings, links, highlights), muted text `#706F6F`, panels white `#FFFFFF`. Check WCAG AA when combining them.
 - **Layout cue:** photo at the top left and a side column for skills, as in the CV, where it fits the page.
-- All of this lives in **design tokens** (colors, type scale, spacing, radius, shadow) in one file, so her Figma design can be applied by changing tokens, not components.
+- All of this lives in **design tokens** (colors, type scale, spacing, radius, borders) in one file, so her Figma design can be applied by changing tokens, not components.
 - When she shares her Figma design or a screenshot, match it exactly.
 
 ## 10. Definition of done for v1
-- [ ] Home, Projects, Case study template, About, Contact work in EN, with FI fallback.
+- [x] Home, Projects, Case study template, About, Contact work in EN, with FI fallback.
 - [ ] Kongsberg and Racetrack case studies complete, with Vivian's approved text and images.
-- [ ] Adding a project means adding a folder only, and `HOW_TO_ADD_A_PROJECT.md` explains it.
+- [x] Adding a project means adding a folder only, and `HOW_TO_ADD_A_PROJECT.md` explains it.
 - [ ] New public repo `vivianstolt.github.io`; deployed through GitHub Actions; checks run on every pull request.
-- [ ] `BUILD_NOTES.md`, `docs/DECISIONS.md`, `HOW_TO_ADD_A_PROJECT.md` and `HOW_TO_ADD_A_TRANSLATION.md` exist and are up to date.
+- [x] `BUILD_NOTES.md`, `docs/DECISIONS.md`, `HOW_TO_ADD_A_PROJECT.md` and `HOW_TO_ADD_A_TRANSLATION.md` exist and are up to date.
 - [ ] Responsive, accessible, Lighthouse 90+.
 - [ ] No Kongsberg data or designs anywhere on the site.

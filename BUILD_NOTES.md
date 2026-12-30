@@ -11,4 +11,85 @@ One short entry per step: what Vivian asked, what was built, what she changed or
 - **Asked:** start step 1.
 - **Built:** Vite + React + TypeScript project; `npm run check` (oxlint, `tsc -b`, Vitest, `vite build`); a smoke test; GitHub Actions for checks on every pull request and for deploying `main` to GitHub Pages; `CLAUDE.md` updated with her decisions; this file and `docs/DECISIONS.md`; the watercolour background in `src/assets/`. The page itself is still a one-line placeholder.
 - **Changed from the brief:** oxlint instead of ESLint (see `docs/DECISIONS.md`).
+- **Vivian changed or rejected:** nothing; she asked to push it. The site went live at vivianstolt.github.io.
+
+## Step 2: Look, layout, header and footer (2026-12-19)
+- **Asked:** start step 2 (tokens, CV style, background, header, footer).
+- **Built:**
+  - `src/styles/tokens.css`: all colours, fonts, sizes, spacing, radii and shadows, copied from the CV.
+  - The watercolour as a fixed background layer, with white rounded panels on top.
+  - DM Sans (headings) and Roboto (body text), served from the site itself, not from Google.
+  - Header: name and role line (link home), Projects, About, Contact, and an EN | FI switch. On phones the switch sits next to the name and the menu goes below.
+  - Footer on every page: email, LinkedIn, GitHub, Dribbble.
+  - Hash routes (`/#/projects`, `/#/about`, `/#/contact`), a not-found page and a "Skip to content" link.
+  - UI strings in `src/i18n/en.json` and `fi.json`; a missing Finnish string falls back to English. The language choice is remembered.
+  - Two reusable blocks: `Panel` (white box) and `SectionLabel` (the letter-spaced "C O N T A C T :" label from the CV).
+  - Tests: layout and navigation, language switch and fallback, and a contrast test that checks the colour tokens against WCAG AA.
+- **Checked:** desktop, 375 px and 360 px wide, English and Finnish, no console errors.
+- **Vivian changed or rejected:** nothing; she asked to push the branch.
+
+## Step 3: Content model and project folders (2026-12-19)
+- **Asked:** start step 3 (content model, schema, project folders, how-to).
+- **Built:**
+  - `src/content/schema.ts`: the front matter fields from CLAUDE.md, Section 4, as a typed schema.
+  - `build/markdownContent.ts`: a Vite plugin that turns each `en.md` / `fi.md` into page data. The build stops with the file and field name when something is wrong, when an image has no alt text or its file is missing, or when the slug and folder differ.
+  - Images with the path `TODO` become placeholder boxes with the description, so pages can go live before the images exist. `[TODO: ...]` notes are highlighted.
+  - `src/content/projects.ts`: reads all folders automatically, merges `fi.md` over `en.md` (English fallback), sorts by `order`, and filters by type (`both` counts as design and code). Drafts are hidden on the live site.
+  - 15 project folders from the drafts in CLAUDE.md, plus `_template`. Kongsberg, Racetrack, Literary Lions Forum and Wärtsilä are featured. Entries with no content yet are drafts.
+  - `HOW_TO_ADD_A_PROJECT.md`, for both a computer and GitHub's web editor.
+  - Tests for the schema, the plugin, the template and the real content.
+- **Added to the schema:** `coverAlt`, `timeline` and `draft` (see `docs/DECISIONS.md`).
+- **Not built yet:** pages that show the projects (step 4).
+- **Caught by the new check while building:** a missing pair of quotes in the Racetrack front matter.
+- **Vivian changed or rejected:** nothing; she asked to push the branch.
+
+## Step 4: Projects page and case study template (2026-12-19)
+- **Asked:** start step 4.
+- **Built:**
+  - **Projects page** (`/#/projects`): all projects as cards (cover or placeholder, year, type, title, summary, up to four tools). An All / Design / Code filter; "Design + code" projects show under both. The filter is kept in the address (`/#/projects?type=code`), so a filtered list can be shared. The number of shown projects is announced to screen readers.
+  - **Case study page** (`/#/projects/<slug>`): header with role, team, timeline, client and tools; "View on GitHub" and "Try the demo" buttons only when `repo` / `demo` exist; notices for confidential projects, drafts and pages not yet in Finnish; an "On this page" list that stays beside the text on wide screens; previous / next project links.
+  - New blocks: `ProjectCard`, `ProjectGrid`, `Cover`, `Tag`, `TypeFilter`.
+  - Browser tab titles per page.
+  - Tests for both pages.
+- **Caught by the checks while building:** the grey "Image coming" text on the placeholder background was just under WCAG AA (4.49:1). The placeholder colour was made lighter.
+- **Checked:** desktop and 360 px, filter, "On this page" links, previous / next, no console errors.
+- **Vivian changed or rejected:** nothing; she asked to push the branch.
+
+## Step 5: Front page (2026-12-19)
+- **Asked:** start step 5.
+- **Built:**
+  - **Hero**: the CV photo on the left (as in the CV), "UX/UI Web Developer", her name and a three-paragraph intro, then "See my projects" and "About me" buttons. The intro is adapted from the CV summary and names both "UX/UI designer" and "web developer", so recruiters searching for either find it.
+  - **Featured projects**: Kongsberg, Racetrack, Literary Lions Forum and Wärtsilä as a 2 × 2 grid, with an "All projects" link. The radial wheel is still a later step.
+  - **"Need a website?"** band at the end, linking to Contact until a Services page exists.
+  - The front page text lives in `src/content/pages/home.ts` (English now, Finnish can be added there).
+  - The CV photo as a 27 kB WebP in `src/content/pages/images/`.
+  - New blocks: `Hero`, `CtaBand`, `ButtonLink` (the case study buttons now use it too).
+  - Tests for the front page.
+- **Changed while checking:** the four cards sat in a 3 + 1 layout, so the featured grid became 2 × 2; the photo was made smaller on phones so the name shows on the first screen.
+- **Vivian changed or rejected:** asked to remove all shadows and to show a blue border on hover instead. Done: shadow tokens removed; project cards and previous / next links get a 2 px blue border on hover. CLAUDE.md, Section 9 updated.
+
+## Step 6: About and Contact (2026-12-19)
+- **Asked:** start step 6.
+- **Built:**
+  - **About** (`/#/about`), laid out like the CV: the photo, skills (Design and Code) and languages in a side column; the story, the timeline "From industrial design to code" and publications in the main column. On phones the panels stack in reading order: photo, story, timeline, skills, publications, languages.
+  - The timeline links Wärtsilä and Kongsberg to their case studies.
+  - **Contact** (`/#/contact`): the email as a large mailto link, and cards for LinkedIn, GitHub and Dribbble with a blue border on hover.
+  - The text lives in `src/content/pages/about.ts` and `contact.ts`. The photo moved to `src/content/pages/photo.ts` so both pages share it.
+  - New blocks: `Timeline`, `TagGroup`, `PublicationList`. `Panel` now passes on attributes such as `aria-labelledby`, so screen readers get section names.
+  - The temporary placeholder page is gone: every page in the menu now has real content.
+  - Tests for both pages, including one that checks the phone number never appears.
+- **Left out on purpose:** the "Download my CV" button stays hidden until there is a CV PDF without the phone number and references (both stay off the site).
+- **Vivian changed or rejected:** gave a new, square photo for the About page and asked to take the photo off the front page. Done: the new photo is an 800 × 800 WebP (33 kB); the front page hero is text only.
+
+## Step 7: Finnish version (2026-12-19)
+- **Asked:** start step 7 (Finnish skeleton and translation how-to).
+- **Built:**
+  - Every UI string now has a Finnish version in `src/i18n/fi.json` (brand names such as GitHub stay as they are). The footer place name is now a string too ("Espoo, Finland" / "Espoo").
+  - Finnish drafts of the front page, About and Contact texts, in the `fi` part of each file in `src/content/pages/`.
+  - `src/content/projects/_template/fi.md`: a Finnish project template that only needs the fields that change.
+  - `npm run translations`: lists what is not yet in Finnish (UI strings, page texts, projects). It only reports and never fails.
+  - `HOW_TO_ADD_A_TRANSLATION.md`.
+  - Tests: the Finnish pages render in Finnish, every UI string is translated, and the Finnish template is valid.
+- **Not translated yet:** the case studies. Finnish visitors see them in English with a note; adding `fi.md` to a project folder translates it.
+- **Please check:** the Finnish texts are Claude's translation of the English; read them in your own voice.
 - **Vivian changed or rejected:** _(fill in after review)_

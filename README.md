@@ -4,7 +4,7 @@ Portfolio of Vivian Stolt, UX/UI Web Developer. Built with React, TypeScript and
 
 ## Run it locally
 
-Needs Node.js 22.12 or newer.
+Needs Node.js 22.22 or newer.
 
 ```sh
 npm install

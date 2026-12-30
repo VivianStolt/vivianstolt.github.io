@@ -1,0 +1,19 @@
+.cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  background: var(--color-placeholder);
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--color-placeholder-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

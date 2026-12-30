@@ -1,0 +1,70 @@
+/*
+ * Design tokens: every visual decision of the site lives here.
+ * The current values copy the look of Vivian's CV (see CLAUDE.md, Section 9).
+ * When her own Figma design is ready, change these values, not the components.
+ * The contrast test (src/styles/tokens.test.ts) checks the colour pairs below.
+ */
+:root {
+  /* Colour: taken from the CV */
+  --color-text: #393737;
+  --color-text-muted: #706f6f;
+  --color-accent: #0759aa;
+  --color-accent-hover: #054482;
+  --color-surface: #ffffff;
+  --color-border: #d9e4ef;
+  --color-focus: #0759aa;
+  --color-accent-soft: #e6eff8;
+  --color-placeholder: #f2f6fa;
+  --color-placeholder-border: #a9c0d8;
+  --color-todo: #fff1a8;
+  --color-page-fallback: #f4f8fc;
+
+  --page-background-image: url('../assets/background.webp');
+
+
+  --ink-strength: 0.08; 
+  --ink-radius: 0.08;    
+  --ink-heal-time: 25s;   
+
+  --font-heading: 'DM Sans', system-ui, sans-serif;
+  --font-body: 'Roboto', system-ui, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+
+  --text-xs: 0.8125rem;  /* 13px */
+  --text-sm: 0.9375rem;  /* 15px */
+  --text-base: 1.0625rem; /* 17px */
+  --text-lg: 1.25rem;    /* 20px */
+  --text-xl: 1.5rem;     /* 24px */
+  --text-2xl: 2rem;      /* 32px */
+  --text-3xl: clamp(2.25rem, 5vw + 1rem, 3.5rem);
+
+  --line-height-tight: 1.15;
+  --line-height-body: 1.6;
+
+  --label-letter-spacing: 0.32em;
+  --label-size: var(--text-sm);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --border-width: 2px;
+  --color-hover-border: var(--color-accent);
+  --panel-padding: clamp(var(--space-4), 3vw, var(--space-6));
+
+  --content-max-width: 72rem;
+  --page-gutter: clamp(var(--space-3), 3vw, var(--space-6));
+
+  --duration-fast: 150ms;
+}
