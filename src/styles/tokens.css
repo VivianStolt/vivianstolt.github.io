@@ -19,10 +19,13 @@
   --color-todo: #fff1a8;
   --color-page-fallback: #f4f8fc;
 
-  /* Background image (the watercolour from the CV) */
   --page-background-image: url('../assets/background.webp');
 
-  /* Type */
+
+  --ink-strength: 0.08; 
+  --ink-radius: 0.08;    
+  --ink-heal-time: 25s;   
+
   --font-heading: 'DM Sans', system-ui, sans-serif;
   --font-body: 'Roboto', system-ui, sans-serif;
   --font-weight-regular: 400;
@@ -39,11 +42,9 @@
   --line-height-tight: 1.15;
   --line-height-body: 1.6;
 
-  /* Section labels, like "S K I L L S :" in the CV */
   --label-letter-spacing: 0.32em;
   --label-size: var(--text-sm);
 
-  /* Spacing */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -53,22 +54,17 @@
   --space-7: 3rem;
   --space-8: 4rem;
 
-  /* Shape */
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 20px;
   --radius-pill: 999px;
 
-  /* Panels: the white rounded boxes over the watercolour. No shadows (Vivian's choice):
-     clickable panels show a blue border on hover instead. */
   --border-width: 2px;
   --color-hover-border: var(--color-accent);
   --panel-padding: clamp(var(--space-4), 3vw, var(--space-6));
 
-  /* Layout */
   --content-max-width: 72rem;
   --page-gutter: clamp(var(--space-3), 3vw, var(--space-6));
 
-  /* Motion */
   --duration-fast: 150ms;
 }

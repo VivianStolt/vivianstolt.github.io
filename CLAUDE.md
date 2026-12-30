@@ -197,6 +197,7 @@ Every case study uses the same structure. Keep each section short; recruiters sk
 
 Vivian will design her own look in Figma later. **Until then the site uses the look of her CV (decided 2026-12-19):**
 - **Background:** her blue watercolour image (`src/assets/background.webp`), with content on white, rounded panels, as in the CV. **No shadows** (decided 2026-12-19): clickable panels such as project cards show a blue border on hover instead.
+- **Ink effect (decided 2026-12-30):** moving the mouse stirs the background image like ink in water, and it heals back to the original (`src/background/`). Touch screens and browsers without WebGL2 keep the still image. The effect also runs for visitors who have reduced motion on (her choice). The feel is set with the `--ink-*` tokens.
 - **Type:** headings in **DM Sans Bold**, section labels in letter-spaced capitals (as `S K I L L S :` in the CV, done with CSS `letter-spacing`, never with real spaces); body text in **Roboto** (Regular and Bold).
 - **Colours from the CV:** text `#393737`, accent blue `#0759AA` (headings, links, highlights), muted text `#706F6F`, panels white `#FFFFFF`. Check WCAG AA when combining them.
 - **Layout cue:** photo at the top left and a side column for skills, as in the CV, where it fits the page.
