@@ -33,7 +33,7 @@ describe('Finnish version', () => {
   })
 
   it('uses the Finnish place name in the footer', () => {
-    renderAt('/')
+    renderAt('/about')
     expect(within(screen.getByRole('contentinfo')).getByText(/· Espoo$/)).toBeTruthy()
   })
 })

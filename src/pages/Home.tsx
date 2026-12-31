@@ -1,10 +1,13 @@
 import { ButtonLink } from '../blocks/ButtonLink.tsx'
+import { ContactForm } from '../blocks/ContactForm.tsx'
 import { IntroSection } from '../blocks/IntroSection.tsx'
+import { LinkTags } from '../blocks/LinkTags.tsx'
 import { NameHero } from '../blocks/NameHero.tsx'
 import { ProjectGrid } from '../blocks/ProjectGrid.tsx'
 import { ProjectWheel } from '../blocks/ProjectWheel.tsx'
 import { PublicationList } from '../blocks/PublicationList.tsx'
 import { StencilHeading } from '../blocks/StencilHeading.tsx'
+import { contact } from '../content/pages/contact.ts'
 import { heroLetters, heroPortrait } from '../content/pages/heroImages.ts'
 import { home } from '../content/pages/home.ts'
 import { localize } from '../content/pages/localized.ts'
@@ -80,6 +83,21 @@ export function Home() {
               hideCitation: t('publications.hideCitation'),
             }}
           />
+        </section>
+
+        <section aria-labelledby="contact-title" className={styles.stack}>
+          <StencilHeading id="contact-title">{content.contactTitle}</StencilHeading>
+          <div className={styles.contact}>
+            <LinkTags
+              links={[
+                { href: `mailto:${site.contact.email}`, label: site.contact.email },
+                { href: site.contact.linkedin, label: t('footer.linkedin'), newTab: true },
+                { href: site.contact.github, label: t('footer.github'), newTab: true },
+              ]}
+              newTabLabel={t('footer.opensNewTab')}
+            />
+            <ContactForm action={site.contact.formUrl} labels={localize(contact, lang).form} />
+          </div>
         </section>
       </div>
     </>

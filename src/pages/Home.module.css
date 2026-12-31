@@ -26,3 +26,9 @@
 .stack > ul {
   width: 100%;
 }
+
+.contact {
+  display: grid;
+  gap: var(--space-5);
+  width: 100%;
+}

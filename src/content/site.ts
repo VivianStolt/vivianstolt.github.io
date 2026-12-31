@@ -12,5 +12,7 @@ export const site = {
     email: 'vivianstolt@outlook.com',
     linkedin: 'https://www.linkedin.com/in/vivianstolt',
     github: 'https://github.com/VivianStolt',
+    /** The contact form sends messages here; Formspree forwards them to Vivian's email. */
+    formUrl: 'https://formspree.io/f/mrpkdyzj',
   },
 } as const

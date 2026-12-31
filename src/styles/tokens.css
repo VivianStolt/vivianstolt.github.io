@@ -18,6 +18,7 @@
   --color-text: #000000;
   --color-text-muted: #706f6f;
   --color-border: #d9e4ef;
+  --color-error: #b3261e; /* only for mistakes in the contact form */
   --color-focus: var(--color-primary);
   --color-placeholder: #f2f6fa;
   --color-placeholder-border: #a9c0d8;
@@ -79,6 +80,7 @@
 
   --button-border-width: 4px;
   --button-padding: 6px;
+  --field-padding: 10px;
 
   --radius-sm: 6px;
   --radius-md: 12px;

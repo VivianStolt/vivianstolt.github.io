@@ -8,6 +8,8 @@ import styles from './Layout.module.css'
 export function Layout() {
   const { t } = useLanguage()
   const { pathname } = useLocation()
+  // The front page ends with its own Contact section, so it has no footer.
+  const isHome = pathname === '/'
 
   // A new page starts from the top.
   useEffect(() => {
@@ -23,11 +25,11 @@ export function Layout() {
       <main
         id="main"
         tabIndex={-1}
-        className={pathname === '/' ? `${styles.main} ${styles.fullWidth}` : styles.main}
+        className={isHome ? `${styles.main} ${styles.fullWidth}` : styles.main}
       >
         <Outlet />
       </main>
-      <Footer />
+      {!isHome && <Footer />}
     </div>
   )
 }

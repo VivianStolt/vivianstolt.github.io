@@ -48,6 +48,7 @@ const TEXT_PAIRS: [foreground: string, background: string][] = [
   ['color-primary', 'color-primary-soft'],
   ['color-text-muted', 'color-placeholder'],
   ['color-text', 'color-todo'],
+  ['color-error', 'color-surface'],
 ]
 
 // WCAG AA: 3:1 for borders that show where a button or field is.

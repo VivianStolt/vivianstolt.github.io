@@ -156,3 +156,12 @@ One short entry per step: what Vivian asked, what was built, what she changed or
   - On a phone the year is above the title.
 - **From Vivian:** the full citation of the 2026 paper. Its author order (Joseph, Roto, Stolt) replaced the order in Figma.
 - **Vivian changed or rejected:** _(fill in after review)_
+
+## Step 15: Contact section and form (2026-12-31)
+- **Asked:** the Contact section from Figma: links, a form with moving labels sent through Formspree, and a short privacy text.
+- **Built:**
+  - New blocks `LinkTags`, `FloatingField` and `ContactForm`. Company is optional, the rest must be filled in.
+  - Mistakes are explained under the field. While sending, the button says so. After sending, a thank you. If sending fails, the text stays in the fields.
+  - The front page has no footer any more. The other pages still have it.
+- **Checked with a pretend form service:** no real message was sent. Vivian sends the first one herself.
+- **Vivian changed or rejected:** the line around a focused field must not get thicker, and the form must not jump when an error appears. Each field now has an empty line ready for its error.

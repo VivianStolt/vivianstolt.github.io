@@ -61,3 +61,6 @@ One line per decision: date, decision, why. Newest at the bottom.
 | 2026-12-31 | On touch screens wider than a phone the project names always show in the wheel. | There is no hover on a touch screen. |
 | 2026-12-31 | Phones keep the project cards instead of the wheel for now. | Vivian decides the phone version later. |
 | 2026-12-31 | Publications live in one file, `src/content/publications.ts`, used by Home and About. | The two pages had different details. Titles stay in their original language, also in Finnish. |
+| 2026-12-31 | Form labels move above the field instead of shrinking inside it. | From the brief. The field keeps its Figma height and the text never overlaps the label. |
+| 2026-12-31 | One new colour, a red `--color-error`, only for mistakes in the contact form. | Figma has no error state, and blue text would look like a normal hint. |
+| 2026-12-31 | The form has a hidden field that catches spam robots (Formspree's `_gotcha`). | Less spam without a test that visitors must solve. |

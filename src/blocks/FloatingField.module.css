@@ -1,0 +1,78 @@
+.field {
+  min-width: 0;
+}
+
+.box {
+  position: relative;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  height: 47px;
+  padding: var(--field-padding);
+  border: var(--button-border-width) solid var(--color-primary-strong);
+  border-radius: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-md);
+  line-height: var(--line-height-tight);
+  letter-spacing: normal;
+  transition: border-color var(--duration-button);
+}
+
+textarea.input {
+  height: 155px;
+  min-height: 100px;
+  line-height: var(--line-height-body);
+  resize: vertical;
+}
+
+.input:hover,
+.input:focus {
+  border-color: var(--color-primary);
+}
+
+/* Focus shows as a darker line of the same width, the moved label and the cursor. */
+.input:focus {
+  outline: none;
+  border-radius: 0;
+}
+
+.input[aria-invalid] {
+  border-color: var(--color-error);
+}
+
+.label {
+  --label-inset: calc(var(--button-border-width) + var(--field-padding));
+
+  position: absolute;
+  top: var(--label-inset);
+  left: var(--label-inset);
+  color: var(--color-primary);
+  font-size: var(--text-md);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: normal;
+  /* A click on the label goes to the field under it. */
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform var(--duration-button);
+}
+
+/* Focused, filled in, or filled by the browser: the label moves above the field. */
+.input:is(:focus, :not(:placeholder-shown), :autofill) + .label {
+  transform: translate(calc(-1 * var(--label-inset)), calc(-1 * var(--label-inset) - 20px)) scale(0.8125);
+}
+
+/* Always takes up one line, so the form does not jump when an error appears. */
+.error {
+  min-height: calc(1em * var(--line-height-tight));
+  margin: var(--space-1) 0 0;
+  color: var(--color-error);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: normal;
+}

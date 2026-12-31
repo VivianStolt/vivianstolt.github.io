@@ -6,7 +6,7 @@ beforeEach(() => localStorage.clear())
 afterEach(cleanup)
 
 describe('Layout', () => {
-  it('shows the name, main navigation and contact footer on every page', () => {
+  it('shows the name, main navigation and contact footer', () => {
     renderAt('/about')
     expect(screen.getByRole('link', { name: /Vivian Stolt/ })).toBeTruthy()
     const nav = screen.getByRole('navigation', { name: 'Main' })
@@ -15,6 +15,13 @@ describe('Layout', () => {
     }
     const footer = screen.getByRole('contentinfo')
     expect(within(footer).getByRole('link', { name: 'vivianstolt@outlook.com' })).toBeTruthy()
+  })
+
+  it('has no footer on the front page, which has its own Contact section', () => {
+    renderAt('/')
+    expect(screen.queryByRole('contentinfo')).toBeNull()
+    const section = screen.getByRole('region', { name: 'Contact' })
+    expect(within(section).getByRole('link', { name: 'vivianstolt@outlook.com' })).toBeTruthy()
   })
 
   it('marks the current page in the navigation', () => {
