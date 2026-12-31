@@ -1,8 +1,8 @@
-import { Link } from 'react-router'
 import { ButtonLink } from '../blocks/ButtonLink.tsx'
 import { IntroSection } from '../blocks/IntroSection.tsx'
 import { NameHero } from '../blocks/NameHero.tsx'
 import { ProjectGrid } from '../blocks/ProjectGrid.tsx'
+import { ProjectWheel } from '../blocks/ProjectWheel.tsx'
 import { StencilHeading } from '../blocks/StencilHeading.tsx'
 import { heroLetters, heroPortrait } from '../content/pages/heroImages.ts'
 import { home } from '../content/pages/home.ts'
@@ -12,14 +12,18 @@ import { site } from '../content/site.ts'
 import { useLanguage } from '../i18n/useLanguage.ts'
 import { toCardData } from './projectCards.ts'
 import { useDocumentTitle } from './useDocumentTitle.ts'
+import { useMediaQuery } from './useMediaQuery.ts'
 import styles from './Home.module.css'
 
-// The featured projects are a plain grid for v1. The radial "wheel" comes later as its own step.
+// Phones get a plain list of cards instead of the wheel, until Vivian decides the phone version.
+const PHONE = '(max-width: 47.99rem)'
+
 export function Home() {
   const { lang, t } = useLanguage()
   useDocumentTitle()
   const content = localize(home, lang)
-  const featured = getFeaturedProjects(lang)
+  const featured = getFeaturedProjects(lang).map((project) => toCardData(project, t))
+  const isPhone = useMediaQuery(PHONE)
 
   return (
     <>
@@ -44,20 +48,23 @@ export function Home() {
           }
         />
 
-        <section aria-labelledby="featured-title" className={styles.featured}>
-          <div className={styles.sectionHead}>
-            <StencilHeading id="featured-title">{content.featuredLabel}</StencilHeading>
-            <Link to="/projects" className={styles.allLink}>
-              {content.allProjects}
-              <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-          <ProjectGrid
-            projects={featured.map((project) => toCardData(project, t))}
-            placeholderLabel={t('image.coming')}
-            headingLevel="h3"
-            columns="two"
-          />
+        <section aria-labelledby="projects-title" className={styles.projects}>
+          <StencilHeading id="projects-title">{content.projectsTitle}</StencilHeading>
+          {isPhone ? (
+            <ProjectGrid
+              projects={featured}
+              placeholderLabel={t('image.coming')}
+              headingLevel="h3"
+              columns="two"
+            />
+          ) : (
+            <ProjectWheel
+              projects={featured}
+              placeholderLabel={t('image.coming')}
+              centre={{ to: '/projects', label: content.wheelButton }}
+            />
+          )}
+          <ButtonLink to="/projects">{content.moreProjects}</ButtonLink>
         </section>
       </div>
     </>

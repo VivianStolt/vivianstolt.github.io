@@ -43,6 +43,7 @@ const TEXT_PAIRS: [foreground: string, background: string][] = [
   ['color-primary', 'color-surface'],
   ['color-primary-hover', 'color-surface'],
   ['color-surface', 'color-primary'],
+  ['color-surface', 'color-primary-cover'],
   ['color-text', 'color-primary-soft'],
   ['color-primary', 'color-primary-soft'],
   ['color-text-muted', 'color-placeholder'],

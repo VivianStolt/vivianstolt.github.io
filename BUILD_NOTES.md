@@ -138,3 +138,12 @@ One short entry per step: what Vivian asked, what was built, what she changed or
   - The "Need a website?" band is gone, with its texts and block.
 - **Checked:** the CV has no phone number, address or referees.
 - **Vivian changed or rejected:** _(fill in after review)_
+
+## Step 13: Project wheel, closed (2026-12-31)
+- **Asked:** the closed 2 x 2 wheel from Figma with the 4 featured projects, a round button in the middle and OPEN MORE PROJECTS.
+- **Built:**
+  - New blocks `ProjectWheel`, `WheelTile` and `WheelCentre`. Sizes, gaps and the round cut are the same as in Figma, and scale with the page.
+  - Pictures turn blue by themselves, stay upright and are never mirrored. The project name shows on hover and keyboard focus.
+  - Pointing at the round button makes the wheel swing a little, as a hint that it turns. Not with reduced motion on.
+- **Waiting for Vivian:** the four cover pictures. Until then the tiles say "Image coming".
+- **Vivian changed or rejected:** _(fill in after review)_

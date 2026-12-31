@@ -7,6 +7,8 @@
   padding: var(--space-5) var(--page-gutter);
   background: var(--color-surface-glass);
   backdrop-filter: blur(var(--surface-blur));
+  /* The project wheel swings a little past its own edges. */
+  overflow-x: clip;
 }
 
 .content > section {
@@ -14,38 +16,13 @@
   max-width: var(--section-width);
 }
 
-.featured {
+.projects {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  align-items: flex-start;
+  gap: var(--heading-gap);
 }
 
-/* Old look; the project wheel replaces this part. */
-.sectionHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  background: var(--color-surface);
-  border-radius: var(--radius-lg);
-  padding: var(--space-2) var(--space-5);
-}
-
-.sectionHead h2 {
-  margin: 0;
-}
-
-.allLink {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  font-weight: var(--font-weight-bold);
-  font-size: var(--text-sm);
-  text-decoration: none;
-}
-
-.allLink:hover {
-  text-decoration: underline;
+.projects > ul {
+  width: 100%;
 }

@@ -20,7 +20,7 @@ describe('Finnish version', () => {
     const about = screen.getByRole('region', { name: 'Minusta' })
     expect(within(about).getByRole('link', { name: 'Lue lisää' })).toBeTruthy()
     expect(within(about).getByRole('link', { name: /Oma CV/ })).toBeTruthy()
-    expect(screen.getByRole('region', { name: 'Nostetut projektit' })).toBeTruthy()
+    expect(screen.getByRole('region', { name: 'Projektit' })).toBeTruthy()
   })
 
   it('shows About and Contact in Finnish', () => {

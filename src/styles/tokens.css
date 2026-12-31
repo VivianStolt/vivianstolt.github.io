@@ -11,6 +11,7 @@
   --color-primary-strong: rgba(13, 98, 178, 0.7); /* borders of secondary buttons and form fields */
   --color-primary-medium: rgba(13, 98, 178, 0.4); /* "Keski" in Figma. Decoration only: too light for text or field borders */
   --color-primary-soft: rgba(13, 98, 178, 0.15);  /* tags and hover backgrounds */
+  --color-primary-cover: rgba(13, 98, 178, 0.9);  /* covers a picture, with light text on top */
   --color-accent: #f392de; /* highlights only, never text: too light to read */
   --color-surface: #f9f9f9;
   --color-surface-glass: rgba(249, 249, 249, 0.7); /* content area over the ink background */
@@ -96,6 +97,12 @@
   --text-column-width: 37.625rem; /* 602px */
   --section-gap: clamp(4rem, 7vw, 7.75rem); /* 124px on a wide screen */
   --heading-gap: clamp(var(--space-5), 4vw, var(--space-8));
+
+  /* Project wheel */
+  --wheel-gap: 6.667%; /* 60px in the 900px wheel */
+  --wheel-hint-angle: 6deg;
+  --duration-wheel-hint: 600ms;
+
   --page-gutter: clamp(var(--space-3), 3vw, var(--space-6));
 
   --duration-fast: 150ms;

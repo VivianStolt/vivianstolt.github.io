@@ -1,12 +1,15 @@
 import { cleanup, screen, within } from '@testing-library/react'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { home } from '../content/pages/home.ts'
 import { localize } from '../content/pages/localized.ts'
 import { site } from '../content/site.ts'
 import { renderAt } from '../test/renderApp.tsx'
 
 beforeEach(() => localStorage.clear())
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  vi.unstubAllGlobals()
+})
 
 describe('Home page', () => {
   it('has the name as a real heading, although it is drawn as pictures', () => {
@@ -23,18 +26,38 @@ describe('Home page', () => {
     ])
   })
 
-  it('shows the four featured projects in order', () => {
+  it('shows the four featured projects in the wheel, in order', () => {
     renderAt('/')
-    const section = screen.getByRole('region', { name: 'Featured projects' })
-    const titles = within(section)
-      .getAllByRole('heading', { level: 3 })
-      .map((h) => h.textContent ?? '')
-    expect(titles.map((t) => t.split(':')[0])).toEqual([
-      'Kongsberg Maritime',
-      'Racetrack Info-Screens',
-      'Literary Lions Forum',
-      'Wärtsilä Marine',
+    const section = screen.getByRole('region', { name: 'Projects' })
+    const tiles = within(within(section).getByRole('list')).getAllByRole('link')
+    expect(tiles.map((tile) => tile.getAttribute('href'))).toEqual([
+      '/projects/kongsberg',
+      '/projects/racetrack',
+      '/projects/literary-lions-forum',
+      '/projects/wartsila',
     ])
+    const names = [/^Kongsberg Maritime/, /^Racetrack Info-Screens/, /^Literary Lions Forum/, /^Wärtsilä Marine/]
+    names.forEach((name, i) => expect(within(section).getByRole('link', { name })).toBe(tiles[i]))
+  })
+
+  it('leads from the wheel to all projects', () => {
+    renderAt('/')
+    const section = screen.getByRole('region', { name: 'Projects' })
+    for (const name of ['See all projects', 'Open more projects']) {
+      expect(within(section).getByRole('link', { name }).getAttribute('href')).toBe('/projects')
+    }
+  })
+
+  it('shows project cards instead of the wheel on a phone', () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query.includes('max-width'),
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }))
+    renderAt('/')
+    const section = screen.getByRole('region', { name: 'Projects' })
+    expect(within(section).getAllByRole('heading', { level: 3 })).toHaveLength(4)
+    expect(within(section).queryByRole('link', { name: 'See all projects' })).toBeNull()
   })
 
   it('introduces her in the About section, with links to About and the CV', () => {

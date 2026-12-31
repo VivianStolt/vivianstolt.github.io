@@ -56,3 +56,7 @@ One line per decision: date, decision, why. Newest at the bottom.
 | 2026-12-31 | The blue tint is part of the portrait file, not a live blend with the background. | Figma blends it with whatever is behind it. Over moving ink the face changed and disappeared. |
 | 2026-12-31 | The hero is sized by the height of the view, not by its width. | Vivian's choice: both rows of the name show in full when the page opens, as wide as they fit. |
 | 2026-12-31 | The CV is a public PDF, `public/Vivian-Stolt-CV.pdf`, linked from Home and About. | Vivian's updated CV has no phone number and no referees. A fixed file name keeps the link working when she updates it. |
+| 2026-12-31 | The round button in the closed wheel goes to the Projects page for now. | Opening the wheel is a later step, and a button that does nothing would confuse visitors. |
+| 2026-12-31 | The blue tint of the wheel's pictures is made in the browser, so covers are added as normal colour pictures. | The same cover is used on the Projects page in full colour. |
+| 2026-12-31 | On touch screens wider than a phone the project names always show in the wheel. | There is no hover on a touch screen. |
+| 2026-12-31 | Phones keep the project cards instead of the wheel for now. | Vivian decides the phone version later. |

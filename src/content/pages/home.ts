@@ -11,8 +11,10 @@ export type HomeContent = {
   aboutTitle: string
   readMore: string
   cvLabel: string
-  featuredLabel: string
-  allProjects: string
+  projectsTitle: string
+  moreProjects: string
+  /** Name of the round button in the project wheel, for screen readers. */
+  wheelButton: string
 }
 
 export const home: Localized<HomeContent> = {
@@ -26,8 +28,9 @@ export const home: Localized<HomeContent> = {
     aboutTitle: 'About',
     readMore: 'Read more',
     cvLabel: 'My CV',
-    featuredLabel: 'Featured projects',
-    allProjects: 'All projects',
+    projectsTitle: 'Projects',
+    moreProjects: 'Open more projects',
+    wheelButton: 'See all projects',
   },
   fi: {
     portraitAlt: 'Vivian sivusta kuvattuna, silmälasit päässä ja katse ylöspäin, sinisävyisenä',
@@ -39,7 +42,8 @@ export const home: Localized<HomeContent> = {
     aboutTitle: 'Minusta',
     readMore: 'Lue lisää',
     cvLabel: 'Oma CV',
-    featuredLabel: 'Nostetut projektit',
-    allProjects: 'Kaikki projektit',
+    projectsTitle: 'Projektit',
+    moreProjects: 'Avaa lisää projekteja',
+    wheelButton: 'Katso kaikki projektit',
   },
 }

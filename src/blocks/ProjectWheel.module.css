@@ -1,0 +1,146 @@
+/* All sizes are shares of the 900 px wheel in Figma, so the wheel scales as one shape. */
+.wheel {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--wheel-gap);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  position: relative;
+  display: block;
+  height: 100%;
+  text-decoration: none;
+}
+
+.picture,
+.placeholder,
+.name,
+.frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Blue version of the picture. The blend stays inside the tile, so the ink behind does not affect it. */
+.picture {
+  isolation: isolate;
+}
+
+.picture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-primary);
+  mix-blend-mode: color;
+}
+
+.picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--color-placeholder);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+}
+
+.name {
+  display: grid;
+  place-items: center;
+  padding: 12%;
+  background: var(--color-primary-cover);
+  color: var(--color-surface);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  text-align: center;
+  opacity: 0;
+  transition: opacity var(--duration-button);
+}
+
+.tile:hover .name,
+.tile:focus-visible .name {
+  opacity: 1;
+}
+
+/* Touch screens have no hover, so the name is always there, in a band across the picture. */
+@media (hover: none) {
+  .name {
+    inset: auto 0 auto 0;
+    top: 50%;
+    height: auto;
+    padding: var(--space-3) 12%;
+    font-size: var(--text-base);
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+}
+
+/* Half of the line is cut away with the tile's edge, so it is drawn twice as wide. */
+.frame > path {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: calc(2 * var(--button-border-width));
+  vector-effect: non-scaling-stroke;
+}
+
+.centre {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 14.44%;
+  height: 14.44%;
+  min-width: 44px;
+  min-height: 44px;
+  margin: auto;
+  border: var(--button-border-width) solid var(--color-primary);
+  border-radius: 50%;
+  color: var(--color-primary);
+  transition:
+    background-color var(--duration-button),
+    color var(--duration-button);
+}
+
+.centre svg {
+  width: 60%;
+}
+
+.centre:hover,
+.centre:focus-visible {
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+/* A small turn and back hints that this is a wheel. */
+@media (prefers-reduced-motion: no-preference) {
+  .wheel:has(.centre:hover) .tiles,
+  .wheel:has(.centre:focus-visible) .tiles {
+    animation: hint var(--duration-wheel-hint) ease-in-out;
+  }
+}
+
+@keyframes hint {
+  50% {
+    transform: rotate(var(--wheel-hint-angle));
+  }
+}

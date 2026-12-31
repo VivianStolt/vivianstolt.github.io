@@ -74,7 +74,7 @@ Vivian must be able to add a new project page without touching components.
    - Publications: year, linked title, venue, authors, "Show full citation".
    - Contact: links and a contact form sent through Formspree (`https://formspree.io/f/mrpkdyzj`).
    - No "Need a website?" band and no footer on this page.
-   - **Project wheel:** closed state first, the opening and turning later as its own step, following `docs/WHEEL_SPEC.md` and the Figma frame "Wheel-Pressed". Where they differ, Figma wins (see `docs/DECISIONS.md`). The mouse wheel must never trap normal page scrolling.
+   - **Project wheel:** the closed state is built (`src/blocks/ProjectWheel.tsx`); its round button goes to Projects until the wheel can open. Opening and turning come later as their own step, following `docs/WHEEL_SPEC.md` and the Figma frame "Wheel-Pressed". Where they differ, Figma wins (see `docs/DECISIONS.md`). The mouse wheel must never trap normal page scrolling.
    - Mobile (under about 768 px): a swipeable horizontal carousel instead of the wheel. Ask Vivian before designing the phone version of the hero and the wheel.
 2. **Projects**: full list with a filter (All / Design / Code). Grid of cards: cover, title, year, type, a few tags. Later filters (skill, technology, year, search) should be easy to add.
 3. **Case study page**: one template rendering the markdown (Section 7). Include a short "On this page" link list and previous/next project links at the bottom.
