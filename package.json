@@ -15,8 +15,7 @@
     "translations": "node scripts/translation-status.mjs"
   },
   "dependencies": {
-    "@fontsource/dm-sans": "^5.3.1",
-    "@fontsource/roboto": "^5.3.1",
+    "@fontsource/karla": "^6.0.1",
     "marked": "^18.4.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

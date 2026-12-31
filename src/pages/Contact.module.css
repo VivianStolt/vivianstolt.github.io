@@ -53,7 +53,7 @@
   font-family: var(--font-heading);
   font-weight: var(--font-weight-bold);
   font-size: var(--text-lg);
-  color: var(--color-accent);
+  color: var(--color-primary);
 }
 
 .cardText {

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
-import styles from './ButtonLink.module.css'
+import styles from './Button.module.css'
 
 type ButtonLinkProps = {
   children: ReactNode
@@ -15,7 +15,7 @@ type ButtonLinkProps = {
 
 /** A link that looks like a button. Use `to` for pages on this site and `href` for other sites. */
 export function ButtonLink({ children, variant = 'primary', to, href, newTabLabel }: ButtonLinkProps) {
-  const className = `${styles.button} ${styles[variant]}`
+  const className = variant === 'secondary' ? `${styles.button} ${styles.secondary}` : styles.button
   if (to) {
     return (
       <Link to={to} className={className}>

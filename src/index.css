@@ -1,7 +1,15 @@
-@import '@fontsource/dm-sans/700.css';
-@import '@fontsource/roboto/400.css';
-@import '@fontsource/roboto/700.css';
+@import '@fontsource/karla/400.css';
+@import '@fontsource/karla/500.css';
+@import '@fontsource/karla/700.css';
 @import './styles/tokens.css';
+
+/* Made by Vivian. */
+@font-face {
+  font-family: 'VivinFont';
+  src: url('./assets/fonts/VivinFont.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
 
 *,
 *::before,
@@ -19,6 +27,7 @@ body {
   font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing);
   color: var(--color-text);
   background-color: var(--color-page-fallback);
 }
@@ -40,6 +49,7 @@ h4 {
   font-family: var(--font-heading);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing);
   margin: 0 0 var(--space-4);
 }
 
@@ -60,12 +70,12 @@ p {
 }
 
 a {
-  color: var(--color-accent);
+  color: var(--color-primary);
   text-underline-offset: 0.2em;
 }
 
 a:hover {
-  color: var(--color-accent-hover);
+  color: var(--color-primary-hover);
 }
 
 :focus-visible {

@@ -28,11 +28,11 @@
 }
 
 .button:hover {
-  color: var(--color-accent);
+  color: var(--color-primary);
 }
 
 .button[aria-pressed='true'] {
-  color: var(--color-accent);
+  color: var(--color-primary);
   text-decoration: underline;
   text-underline-offset: 0.3em;
   text-decoration-thickness: 2px;

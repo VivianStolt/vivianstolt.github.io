@@ -1,0 +1,11 @@
+.heading {
+  margin: 0;
+  font-family: var(--font-stencil);
+  /* The font has one weight. Without this the browser would draw a fake bold. */
+  font-weight: var(--font-weight-regular);
+  font-size: var(--text-stencil);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing);
+  text-transform: uppercase;
+  color: var(--color-primary);
+}

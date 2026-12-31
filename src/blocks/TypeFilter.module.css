@@ -11,18 +11,18 @@
   min-height: 44px;
   padding: 0 var(--space-5);
   border-radius: var(--radius-pill);
-  border: 2px solid var(--color-accent);
+  border: 2px solid var(--color-primary);
   background: var(--color-surface);
-  color: var(--color-accent);
+  color: var(--color-primary);
   cursor: pointer;
   transition: background-color var(--duration-fast), color var(--duration-fast);
 }
 
 .button:hover {
-  background: var(--color-accent-soft);
+  background: var(--color-primary-soft);
 }
 
 .button[aria-pressed='true'] {
-  background: var(--color-accent);
+  background: var(--color-primary);
   color: var(--color-surface);
 }

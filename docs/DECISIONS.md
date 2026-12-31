@@ -39,3 +39,13 @@ One line per decision: date, decision, why. Newest at the bottom.
 | 2026-12-30 | The ink is our own small WebGL2 fluid simulation, with no new library. It moves the picture around instead of repainting colours. | The picture stays sharp and can flow back to exactly the original. About 3.5 kB, loaded on the first mouse move. |
 | 2026-12-30 | With reduced motion on, or without WebGL2, the background stays a still picture. | Some people feel unwell from moving backgrounds, and the page must work without the effect. |
 | 2026-12-30 | Changed: the ink effect runs for everyone with a mouse, also with reduced motion on. Without WebGL2 it is still a picture. | Vivian's choice. Nothing moves until the visitor moves the mouse. |
+| 2026-12-31 | Vivian's Figma file "Vivin_Portfolio" is the source of truth for the look. The front page is rebuilt from it in steps 9 to 15. | Her own design replaces the CV placeholder look. |
+| 2026-12-31 | The redesign is collected in a `redesign` branch, one step branch at a time, and goes to `main` at the end. | `main` is live, so a half-finished look would be public. |
+| 2026-12-31 | Colour names are Primary and Accent. All whites are #F9F9F9. "Keski" is Primary at 40 %, "Vaalein" is dropped. | Vivian's choice: fewer colours and simpler names. |
+| 2026-12-31 | Karla for all text (open OFL licence, from Fontsource). VivinFont for big section headings only. | From Figma. Vivian made VivinFont herself and allows publishing it. It has no numbers. |
+| 2026-12-31 | Contrast fixes to the Figma colours: text on MY CV and in form fields is full blue, thin blue borders are 70 %, tags are 15 % blue, Accent pink is never a text colour. | The Figma values were below WCAG AA. |
+| 2026-12-31 | Buttons are plain squares as in Figma, without the diagonal corner stripe from the brief. | Vivian's choice. |
+| 2026-12-31 | The interactive ink background stays exactly as it is, also in the new hero and with reduced motion on. | Vivian is happy with it; the still picture in Figma was only an example. |
+| 2026-12-31 | Front page: a Publications section is added, "Need a website?" is removed. No Dribbble anywhere. The language switch stays EN and FI. | Vivian's choices. |
+| 2026-12-31 | Open wheel, later step: 60 px gaps, Accent outline, slices shrink by angle only, 5 slices fading 100, 80, 60, 40, 20 %, only an x in the centre, selected slice on the right as in Figma, no filter. | Vivian's answers where `docs/WHEEL_SPEC.md`, CLAUDE.md and Figma differed. |
+| 2026-12-31 | The contact form sends through Formspree. | GitHub Pages has no server. |

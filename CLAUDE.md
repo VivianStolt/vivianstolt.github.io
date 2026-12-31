@@ -67,21 +67,20 @@ Vivian must be able to add a new project page without touching components.
 ## 5. Pages and v1 scope
 
 **v1 (ship first):**
-1. **Home**: hero with name, role line and a short intro; the **4 featured projects** (Kongsberg, Racetrack, Literary Lions Forum, Wärtsilä); links to About and Projects; a small "Need a website?" link to services at the end.
-   - Featured-project browser: Vivian's idea is a **radial "emote wheel"** (like a game emote wheel) on desktop and a **swipeable carousel** on mobile. Build a simple, accessible grid first so v1 can ship, then the wheel as its own step. The wheel must work with keyboard and screen readers.
-   - **Wheel behaviour (agreed in wireframes):**
-     - Closed state: the 4 featured projects as normal cards, with an "Open the wheel" button and a "Show all as list" link to Projects.
-     - Open state: all projects around a ring, newest at the top. The year of the top project shows in the centre and changes as the wheel turns.
-     - One wheel with an All / Design / Code filter above it. Not two wheels.
-     - The mouse wheel turns the wheel only after it has been opened by a click. It must never trap normal page scrolling.
-     - Keyboard: arrow keys turn, Enter opens the top project, Esc closes. Screen readers get a plain list behind it.
-     - With `prefers-reduced-motion`, show the plain list instead of the animation.
-     - Mobile (under about 768 px): a swipeable horizontal carousel with scroll snap and dots, no wheel.
+1. **Home** (redesign decided 2026-12-31, follows the Figma frame "Front page"), top to bottom:
+   - Hero: the outlined letters VIVIAN STOLT (`public/Vivian.png`, `public/Stolt.png`) with her silhouette between them, over the ink background. The name is also a real `h1`.
+   - About: short intro, READ MORE (to About) and MY CV.
+   - Projects: the project wheel with the **4 featured projects** (Kongsberg, Racetrack, Literary Lions Forum, Wärtsilä) and OPEN MORE PROJECTS (to Projects). Project names show on hover and focus, and always for screen readers.
+   - Publications: year, linked title, venue, authors, "Show full citation".
+   - Contact: links and a contact form sent through Formspree (`https://formspree.io/f/mrpkdyzj`).
+   - No "Need a website?" band and no footer on this page.
+   - **Project wheel:** closed state first, the opening and turning later as its own step, following `docs/WHEEL_SPEC.md` and the Figma frame "Wheel-Pressed". Where they differ, Figma wins (see `docs/DECISIONS.md`). The mouse wheel must never trap normal page scrolling.
+   - Mobile (under about 768 px): a swipeable horizontal carousel instead of the wheel. Ask Vivian before designing the phone version of the hero and the wheel.
 2. **Projects**: full list with a filter (All / Design / Code). Grid of cards: cover, title, year, type, a few tags. Later filters (skill, technology, year, search) should be easy to add.
 3. **Case study page**: one template rendering the markdown (Section 7). Include a short "On this page" link list and previous/next project links at the bottom.
 4. **About**: story, photo, skills, timeline, publications, languages, CV download link (`[TODO: CV PDF]`).
    - Timeline "From industrial design to code": Aalto MA (2021–2023), Wärtsilä design lead (2022–2023), Kongsberg thesis (2023), backpacking career break in Australia and Asia, freelancer (2025–), Hive Helsinki (2026–).
-5. **Contact**: email, LinkedIn, GitHub, Dribbble. Also as a footer on every page.
+5. **Contact**: email, LinkedIn, GitHub. Also as a footer on every page except Home. No Dribbble (decided 2026-12-31).
 
 **Header** on every page: name (links home), Projects, About, Contact, EN | FI switch. Services joins the menu when that page exists.
 
@@ -101,7 +100,7 @@ Vivian must be able to add a new project page without touching components.
 ## 6. Facts about Vivian (the only source of truth)
 
 **Identity**
-- Vivian Stolt, Espoo, Finland. Email: vivianstolt@outlook.com. LinkedIn: linkedin.com/in/vivianstolt. GitHub: github.com/VivianStolt. Dribbble: dribbble.com/Viviangel.
+- Vivian Stolt, Espoo, Finland. Email: vivianstolt@outlook.com. LinkedIn: linkedin.com/in/vivianstolt. GitHub: github.com/VivianStolt. (Dribbble is not shown on the site.)
 - Role line: **UX/UI Web Developer**. MA in Collaborative and Industrial Design (UX/UI focus), Aalto University, 2021–2023. Software engineering student at Hive Helsinki since April 2026 (project-based, peer-to-peer; no teachers).
 - Languages: Finnish (native), English (excellent).
 - **Photo:** her square photo (`src/content/pages/images/vivian.webp`) is used on the About page only. Not on the front page (her choice, 2026-12-19).
@@ -114,7 +113,8 @@ Vivian must be able to add a new project page without touching components.
 **Publications** (with A. W. Joseph and V. Roto):
 - "Participatory Design Approach to Sustainable Voyage Planning: Case Maritime Autonomous Surface Ships", INTERACT 2023.
 - "Futures HCD: Human-Centred Design for Uncertain Future", HWID 2024.
-- `[TODO: confirm title and link]` A Springer chapter, and a paper on user experience goals for human-AI teaming in Industry 5.0.
+- "User Experience Goals for Designing Human-AI Teaming in Industry 5.0", HWID 2026, London (conference paper; title from Vivian's Figma file).
+- `[TODO: confirm title and link]` A Springer chapter.
 
 **Work and projects**
 - **Freelance UX/UI designer and web builder, own business, 2025–present.** Client websites from Figma to launch on Shopify, WordPress and Framer, with custom HTML/CSS. Long-term client Suomen Turvavalmennus: website (turvavalmennus.fi, OK to show as a reference), brand materials, email campaigns, Google Ads.
@@ -195,14 +195,14 @@ Every case study uses the same structure. Keep each section short; recruiters sk
 
 ## 9. Visual design
 
-Vivian will design her own look in Figma later. **Until then the site uses the look of her CV (decided 2026-12-19):**
-- **Background:** her blue watercolour image (`src/assets/background.webp`), with content on white, rounded panels, as in the CV. **No shadows** (decided 2026-12-19): clickable panels such as project cards show a blue border on hover instead.
-- **Ink effect (decided 2026-12-30):** moving the mouse stirs the background image like ink in water, and it heals back to the original (`src/background/`). Touch screens and browsers without WebGL2 keep the still image. The effect also runs for visitors who have reduced motion on (her choice). The feel is set with the `--ink-*` tokens.
-- **Type:** headings in **DM Sans Bold**, section labels in letter-spaced capitals (as `S K I L L S :` in the CV, done with CSS `letter-spacing`, never with real spaces); body text in **Roboto** (Regular and Bold).
-- **Colours from the CV:** text `#393737`, accent blue `#0759AA` (headings, links, highlights), muted text `#706F6F`, panels white `#FFFFFF`. Check WCAG AA when combining them.
-- **Layout cue:** photo at the top left and a side column for skills, as in the CV, where it fits the page.
-- All of this lives in **design tokens** (colors, type scale, spacing, radius, borders) in one file, so her Figma design can be applied by changing tokens, not components.
-- When she shares her Figma design or a screenshot, match it exactly.
+**Vivian's Figma file "Vivin_Portfolio" is the source of truth for the look (decided 2026-12-31).** It covers the front page. She designs the other pages later; until then they use the new colours and fonts in their current layout. If Figma and this file disagree, ask her.
+- **Background:** the ink background below, on every page. **No shadows.** Clickable cards show a blue border on hover.
+- **Ink effect (decided 2026-12-30):** moving the mouse stirs the background image like ink in water, and it heals back to the original (`src/background/`). Touch screens and browsers without WebGL2 keep the still image. The effect also runs for visitors who have reduced motion on (her choice). The feel is set with the `--ink-*` tokens. **Vivian is happy with it as it is: do not change it** (2026-12-31).
+- **Type:** **Karla** for all text (body 18 px, line height 1.5, letter-spacing 7 %). **VivinFont**, a stencil font Vivian made herself, for big section headings only (`StencilHeading`). It has no numbers and no "&".
+- **Colours:** Primary `#0D62B2`, Accent `#F392DE` (highlights only, never text), surfaces `#F9F9F9` (70 % see-through over the ink background), text black. Lighter blues are Primary at 70, 40 and 15 %. Check WCAG AA when combining them.
+- **Buttons:** square, 4 px blue frame, capitals. They fill with blue on hover and keyboard focus (250 ms).
+- All of this lives in **design tokens** (colors, type scale, spacing, radius, borders) in one file, so the look can change without touching components.
+- Match her Figma design exactly, except where contrast must be fixed for WCAG AA.
 
 ## 10. Definition of done for v1
 - [x] Home, Projects, Case study template, About, Contact work in EN, with FI fallback.

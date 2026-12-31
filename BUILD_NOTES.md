@@ -93,3 +93,19 @@ One short entry per step: what Vivian asked, what was built, what she changed or
 - **Not translated yet:** the case studies. Finnish visitors see them in English with a note; adding `fi.md` to a project folder translates it.
 - **Please check:** the Finnish texts are Claude's translation of the English; read them in your own voice.
 - **Vivian changed or rejected:** _(fill in after review)_
+
+## Step 8: Ink background (2026-12-30)
+- **Asked:** a fluid simulation that starts as the background picture, is stirred with the mouse like ink in water, and slowly heals back.
+- **Built:** a small WebGL2 simulation in `src/background/`, with no new library. Touch screens and browsers without WebGL2 keep the still picture.
+- **Vivian changed or rejected:** wanted it also for visitors with reduced motion on; tuned the strength and brush size herself (`--ink-strength`, `--ink-radius`). She made the pull request and merged it.
+
+## Step 9: Figma tokens, fonts, buttons and headings (2026-12-31)
+- **Asked:** rebuild the front page from her Figma file, plan first. She approved the plan with changes (see `docs/DECISIONS.md`).
+- **Built:**
+  - `tokens.css` now has the Figma colours, type sizes and button measures. The `--ink-*` tokens and `src/background/` are untouched.
+  - Karla replaces DM Sans and Roboto. VivinFont is in `src/assets/fonts/`.
+  - New blocks: `StencilHeading` (big section headings) and `Button` (for the form and the wheel). `ButtonLink` and `Tag` are now square, as in Figma.
+  - The contrast test also handles see-through colours, and checks borders (3:1).
+- **Checked:** `npm run check`, 1440 px and 360 px, English and Finnish, button hover, the ink effect, no console errors.
+- **Where to see it:** every page has the new colours and fonts. The front page heading "Featured projects" uses VivinFont. The layout follows in steps 10 to 15.
+- **Vivian changed or rejected:** _(fill in after review)_

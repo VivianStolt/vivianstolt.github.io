@@ -3,7 +3,7 @@ import { ButtonLink } from '../blocks/ButtonLink.tsx'
 import { CtaBand } from '../blocks/CtaBand.tsx'
 import { Hero } from '../blocks/Hero.tsx'
 import { ProjectGrid } from '../blocks/ProjectGrid.tsx'
-import { SectionLabel } from '../blocks/SectionLabel.tsx'
+import { StencilHeading } from '../blocks/StencilHeading.tsx'
 import { home } from '../content/pages/home.ts'
 import { localize } from '../content/pages/localized.ts'
 import { getFeaturedProjects } from '../content/projects.ts'
@@ -38,7 +38,7 @@ export function Home() {
 
       <section aria-labelledby="featured-title" className={styles.featured}>
         <div className={styles.sectionHead}>
-          <SectionLabel id="featured-title">{content.featuredLabel}</SectionLabel>
+          <StencilHeading id="featured-title">{content.featuredLabel}</StencilHeading>
           <Link to="/projects" className={styles.allLink}>
             {content.allProjects}
             <span aria-hidden="true">→</span>

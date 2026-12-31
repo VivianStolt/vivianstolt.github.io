@@ -72,13 +72,13 @@
 }
 
 .navLink:hover {
-  color: var(--color-accent);
-  background: var(--color-accent-soft);
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
 }
 
 .active {
-  color: var(--color-accent);
-  background: var(--color-accent-soft);
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
 }
 
 @media (max-width: 40rem) {

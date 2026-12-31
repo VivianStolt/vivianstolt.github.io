@@ -1,23 +1,27 @@
 /*
  * Design tokens: every visual decision of the site lives here.
- * The current values copy the look of Vivian's CV (see CLAUDE.md, Section 9).
- * When her own Figma design is ready, change these values, not the components.
+ * The values come from Vivian's Figma file "Vivin_Portfolio" (see CLAUDE.md, Section 9).
+ * To change the look, change these values, not the components.
  * The contrast test (src/styles/tokens.test.ts) checks the colour pairs below.
  */
 :root {
-  /* Colour: taken from the CV */
-  --color-text: #393737;
+  /* Colour: from Figma. The see-through blues are Primary at 70, 40 and 15 %. */
+  --color-primary: #0d62b2;
+  --color-primary-hover: #094a87;
+  --color-primary-strong: rgba(13, 98, 178, 0.7); /* borders of secondary buttons and form fields */
+  --color-primary-medium: rgba(13, 98, 178, 0.4); /* "Keski" in Figma. Decoration only: too light for text or field borders */
+  --color-primary-soft: rgba(13, 98, 178, 0.15);  /* tags and hover backgrounds */
+  --color-accent: #f392de; /* highlights only, never text: too light to read */
+  --color-surface: #f9f9f9;
+  --color-surface-glass: rgba(249, 249, 249, 0.7); /* content area over the ink background */
+  --color-text: #000000;
   --color-text-muted: #706f6f;
-  --color-accent: #0759aa;
-  --color-accent-hover: #054482;
-  --color-surface: #ffffff;
   --color-border: #d9e4ef;
-  --color-focus: #0759aa;
-  --color-accent-soft: #e6eff8;
+  --color-focus: var(--color-primary);
   --color-placeholder: #f2f6fa;
   --color-placeholder-border: #a9c0d8;
   --color-todo: #fff1a8;
-  --color-page-fallback: #f4f8fc;
+  --color-page-fallback: var(--color-surface);
 
   --page-background-image: url('../assets/background.webp');
 
@@ -26,21 +30,27 @@
   --ink-radius: 0.08;    
   --ink-heal-time: 25s;   
 
-  --font-heading: 'DM Sans', system-ui, sans-serif;
-  --font-body: 'Roboto', system-ui, sans-serif;
+  --font-heading: 'Karla', system-ui, sans-serif;
+  --font-body: 'Karla', system-ui, sans-serif;
+  /* Vivian's own stencil font. Only A-Z, Å, Ä, Ö and ! " ' , : ? so use it for big section headings only. */
+  --font-stencil: 'VivinFont', var(--font-heading);
   --font-weight-regular: 400;
   --font-weight-bold: 700;
 
   --text-xs: 0.8125rem;  /* 13px */
   --text-sm: 0.9375rem;  /* 15px */
-  --text-base: 1.0625rem; /* 17px */
+  --text-md: 1rem;       /* 16px */
+  --text-base: 1.125rem; /* 18px */
   --text-lg: 1.25rem;    /* 20px */
   --text-xl: 1.5rem;     /* 24px */
   --text-2xl: 2rem;      /* 32px */
   --text-3xl: clamp(2.25rem, 5vw + 1rem, 3.5rem);
+  --text-stencil: clamp(2.25rem, 10vw, 4rem); /* 64px from 640px up */
 
   --line-height-tight: 1.15;
-  --line-height-body: 1.6;
+  --line-height-body: 1.5;
+
+  --letter-spacing: 0.07em;
 
   --label-letter-spacing: 0.32em;
   --label-size: var(--text-sm);
@@ -54,17 +64,21 @@
   --space-7: 3rem;
   --space-8: 4rem;
 
+  --button-border-width: 4px;
+  --button-padding: 6px;
+
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 20px;
   --radius-pill: 999px;
 
   --border-width: 2px;
-  --color-hover-border: var(--color-accent);
+  --color-hover-border: var(--color-primary);
   --panel-padding: clamp(var(--space-4), 3vw, var(--space-6));
 
   --content-max-width: 72rem;
   --page-gutter: clamp(var(--space-3), 3vw, var(--space-6));
 
   --duration-fast: 150ms;
+  --duration-button: 250ms;
 }

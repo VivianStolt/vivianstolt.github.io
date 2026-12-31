@@ -21,7 +21,7 @@
   left: var(--space-4);
   top: -100px;
   z-index: 10;
-  background: var(--color-accent);
+  background: var(--color-primary);
   color: var(--color-surface);
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-sm);
