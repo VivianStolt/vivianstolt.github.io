@@ -30,6 +30,8 @@
   "type.design": "Design",
   "type.code": "Code",
   "type.both": "Design + code",
+  "publications.showCitation": "Show full citation",
+  "publications.hideCitation": "Hide full citation",
   "image.coming": "Image coming",
   "draft.badge": "Draft",
   "caseStudy.role": "Role",

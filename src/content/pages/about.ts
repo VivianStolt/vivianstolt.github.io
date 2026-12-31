@@ -14,14 +14,6 @@ export type TimelineItem = {
   projectHref?: string
 }
 
-export type Publication = {
-  title: string
-  authors: string
-  venue: string
-  /** Address of the publication, when known. */
-  url?: string
-}
-
 export type AboutContent = {
   title: string
   photoAlt: string
@@ -31,8 +23,6 @@ export type AboutContent = {
   skillsLabel: string
   skillGroups: { label: string; skills: string[] }[]
   publicationsLabel: string
-  publications: Publication[]
-  publicationsTodo?: string
   languagesLabel: string
   languages: string[]
   cvLabel: string
@@ -128,19 +118,6 @@ export const about: Localized<AboutContent> = {
       },
     ],
     publicationsLabel: 'Publications',
-    publications: [
-      {
-        title: 'Futures HCD: Human-Centred Design for Uncertain Future',
-        authors: 'Joseph, A. W., Roto, V., Stolt, V.',
-        venue: 'Human Work Interaction Design (HWID 2024)',
-      },
-      {
-        title: 'Participatory Design Approach to Sustainable Voyage Planning: Case Maritime Autonomous Surface Ships',
-        authors: 'Joseph, A. W., Stolt, V., Roto, V.',
-        venue: 'INTERACT 2023',
-      },
-    ],
-    publicationsTodo: '[TODO: links to the publications; confirm the Springer chapter and the paper on user experience goals for human-AI teaming in Industry 5.0]',
     languagesLabel: 'Languages',
     languages: ['Finnish (native)', 'English (excellent)'],
     cvLabel: 'Download my CV (PDF)',
@@ -234,7 +211,6 @@ export const about: Localized<AboutContent> = {
       },
     ],
     publicationsLabel: 'Julkaisut',
-    publicationsTodo: '[TODO: linkit julkaisuihin; vahvista Springer-luku ja Industry 5.0 -paperi ihmisen ja tekoälyn yhteistyön kokemustavoitteista]',
     languagesLabel: 'Kielet',
     languages: ['suomi (äidinkieli)', 'englanti (erinomainen)'],
     cvLabel: 'Lataa CV (PDF)',

@@ -88,8 +88,3 @@
 .projectLink:hover {
   text-decoration: underline;
 }
-
-.todo {
-  margin: var(--space-4) 0 0;
-  font-size: var(--text-sm);
-}

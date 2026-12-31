@@ -3,11 +3,13 @@ import { IntroSection } from '../blocks/IntroSection.tsx'
 import { NameHero } from '../blocks/NameHero.tsx'
 import { ProjectGrid } from '../blocks/ProjectGrid.tsx'
 import { ProjectWheel } from '../blocks/ProjectWheel.tsx'
+import { PublicationList } from '../blocks/PublicationList.tsx'
 import { StencilHeading } from '../blocks/StencilHeading.tsx'
 import { heroLetters, heroPortrait } from '../content/pages/heroImages.ts'
 import { home } from '../content/pages/home.ts'
 import { localize } from '../content/pages/localized.ts'
 import { getFeaturedProjects } from '../content/projects.ts'
+import { publications, VIVIAN_AS_AUTHOR } from '../content/publications.ts'
 import { site } from '../content/site.ts'
 import { useLanguage } from '../i18n/useLanguage.ts'
 import { toCardData } from './projectCards.ts'
@@ -48,7 +50,7 @@ export function Home() {
           }
         />
 
-        <section aria-labelledby="projects-title" className={styles.projects}>
+        <section aria-labelledby="projects-title" className={styles.stack}>
           <StencilHeading id="projects-title">{content.projectsTitle}</StencilHeading>
           {isPhone ? (
             <ProjectGrid
@@ -65,6 +67,19 @@ export function Home() {
             />
           )}
           <ButtonLink to="/projects">{content.moreProjects}</ButtonLink>
+        </section>
+
+        <section aria-labelledby="publications-title" className={styles.stack}>
+          <StencilHeading id="publications-title">{content.publicationsTitle}</StencilHeading>
+          <PublicationList
+            items={publications}
+            highlightAuthor={VIVIAN_AS_AUTHOR}
+            labels={{
+              newTab: t('footer.opensNewTab'),
+              showCitation: t('publications.showCitation'),
+              hideCitation: t('publications.hideCitation'),
+            }}
+          />
         </section>
       </div>
     </>

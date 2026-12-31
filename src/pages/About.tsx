@@ -8,6 +8,7 @@ import { Timeline } from '../blocks/Timeline.tsx'
 import { about } from '../content/pages/about.ts'
 import { localize } from '../content/pages/localized.ts'
 import { profilePhoto } from '../content/pages/photo.ts'
+import { publications, VIVIAN_AS_AUTHOR } from '../content/publications.ts'
 import { site } from '../content/site.ts'
 import { useLanguage } from '../i18n/useLanguage.ts'
 import { useDocumentTitle } from './useDocumentTitle.ts'
@@ -82,12 +83,15 @@ export function About() {
 
         <Panel as="section" className={styles.publications} aria-labelledby="publications-title">
           <SectionLabel id="publications-title">{content.publicationsLabel}</SectionLabel>
-          <PublicationList items={content.publications} newTabLabel={t('footer.opensNewTab')} />
-          {content.publicationsTodo && (
-            <p className={styles.todo}>
-              <mark className="todo">{content.publicationsTodo}</mark>
-            </p>
-          )}
+          <PublicationList
+            items={publications}
+            highlightAuthor={VIVIAN_AS_AUTHOR}
+            labels={{
+              newTab: t('footer.opensNewTab'),
+              showCitation: t('publications.showCitation'),
+              hideCitation: t('publications.hideCitation'),
+            }}
+          />
         </Panel>
       </div>
     </div>

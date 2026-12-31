@@ -147,3 +147,12 @@ One short entry per step: what Vivian asked, what was built, what she changed or
   - Pointing at the round button makes the wheel swing a little, as a hint that it turns. Not with reduced motion on.
 - **Waiting for Vivian:** the four cover pictures. Until then the tiles say "Image coming".
 - **Vivian changed or rejected:** _(fill in after review)_
+
+## Step 14: Publications (2026-12-31)
+- **Asked:** the Publications section from Figma, with Vivian's corrected years, titles and links.
+- **Built:**
+  - Section on Home: year, linked title, venue, authors with her name in bold, and "Show full citation", which opens the full reference.
+  - The About page uses the same list, so its old details without links are gone.
+  - On a phone the year is above the title.
+- **From Vivian:** the full citation of the 2026 paper. Its author order (Joseph, Roto, Stolt) replaced the order in Figma.
+- **Vivian changed or rejected:** _(fill in after review)_

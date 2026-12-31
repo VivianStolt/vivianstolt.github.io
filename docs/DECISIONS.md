@@ -60,3 +60,4 @@ One line per decision: date, decision, why. Newest at the bottom.
 | 2026-12-31 | The blue tint of the wheel's pictures is made in the browser, so covers are added as normal colour pictures. | The same cover is used on the Projects page in full colour. |
 | 2026-12-31 | On touch screens wider than a phone the project names always show in the wheel. | There is no hover on a touch screen. |
 | 2026-12-31 | Phones keep the project cards instead of the wheel for now. | Vivian decides the phone version later. |
+| 2026-12-31 | Publications live in one file, `src/content/publications.ts`, used by Home and About. | The two pages had different details. Titles stay in their original language, also in Finnish. |

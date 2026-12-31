@@ -2,6 +2,7 @@ import { cleanup, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { home } from '../content/pages/home.ts'
 import { localize } from '../content/pages/localized.ts'
+import { publications } from '../content/publications.ts'
 import { site } from '../content/site.ts'
 import { renderAt } from '../test/renderApp.tsx'
 
@@ -72,6 +73,19 @@ describe('Home page', () => {
 
   it('has a CV file behind the CV link', () => {
     expect(Object.keys(import.meta.glob('/public/*.pdf'))).toContain(`/public${site.cvUrl}`)
+  })
+
+  it('lists the publications, newest first, with links and full citations', () => {
+    renderAt('/')
+    const section = screen.getByRole('region', { name: 'Publications' })
+    const links = within(section).getAllByRole('link')
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(publications.map((item) => item.url))
+    const years = publications.map((item) => item.year)
+    expect(years).toEqual([...years].sort((a, b) => b - a))
+    expect(within(section).getAllByText('Stolt, V.')).toHaveLength(publications.length)
+    for (const { citation } of publications) {
+      expect(within(section).getByText(citation).closest('details')?.open).toBe(false)
+    }
   })
 
   it('no longer advertises website work', () => {

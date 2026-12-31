@@ -71,7 +71,7 @@ Vivian must be able to add a new project page without touching components.
    - Hero: the outlined letters VIVIAN STOLT with her blue portrait between them (`src/assets/hero/`), over the ink background. It fills the first view: the name is as wide as possible while both rows show in full. The name is also a real `h1`.
    - About: short intro, READ MORE (to About) and MY CV.
    - Projects: the project wheel with the **4 featured projects** (Kongsberg, Racetrack, Literary Lions Forum, Wärtsilä) and OPEN MORE PROJECTS (to Projects). Project names show on hover and focus, and always for screen readers.
-   - Publications: year, linked title, venue, authors, "Show full citation".
+   - Publications: year, linked title, venue, authors, "Show full citation". The list lives in `src/content/publications.ts` and is shared with About.
    - Contact: links and a contact form sent through Formspree (`https://formspree.io/f/mrpkdyzj`).
    - No "Need a website?" band and no footer on this page.
    - **Project wheel:** the closed state is built (`src/blocks/ProjectWheel.tsx`); its round button goes to Projects until the wheel can open. Opening and turning come later as their own step, following `docs/WHEEL_SPEC.md` and the Figma frame "Wheel-Pressed". Where they differ, Figma wins (see `docs/DECISIONS.md`). The mouse wheel must never trap normal page scrolling.
@@ -113,7 +113,7 @@ Vivian must be able to add a new project page without touching components.
 **Publications** (with A. W. Joseph and V. Roto):
 - 2024: "Participatory Design Approach to Sustainable Voyage Planning – Case Maritime Autonomous Surface Ships", INTERACT 2023 (Design for Equality and Justice), pp. 388–393. https://link.springer.com/chapter/10.1007/978-3-031-61688-4_38
 - 2025: "Futures HCD - Human-Centred Design for Uncertain Future", HWID 2024 (Human Work Interaction Design. Sustainable Workplaces by Design), pp. 20–38. https://link.springer.com/chapter/10.1007/978-3-031-95334-7_2
-- 2026: "User Experience Goals for Designing Human-AI Teaming in Industry 5.0", HWID 2026, London (conference paper). https://research.aalto.fi/en/publications/user-experience-goals-for-designing-human-ai-teaming-in-industry-/ `[TODO: full citation]`
+- 2026: "User Experience Goals for Designing Human-AI Teaming in Industry 5.0", HWID 2026, London (conference paper). https://research.aalto.fi/en/publications/user-experience-goals-for-designing-human-ai-teaming-in-industry-/ Full citation from Vivian: Joseph, A., Roto, V., Stolt, V. User Experience Goals for Designing Human-AI Teaming in Industry 5.0. In: Human Work Interaction Design (HWID 2026): Harmonisation of Human and Machine Intelligence in the 5th Industrial Revolution (5IR) Workplace. University of West London, London, United Kingdom, 17–18 June 2026. 14 pages.
 
 **Work and projects**
 - **Freelance UX/UI designer and web builder, own business, 2025–present.** Client websites from Figma to launch on Shopify, WordPress and Framer, with custom HTML/CSS. Long-term client Suomen Turvavalmennus: website (turvavalmennus.fi, OK to show as a reference), brand materials, email campaigns, Google Ads.

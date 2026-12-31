@@ -22,6 +22,8 @@
   "projects.empty": "Täällä ei ole vielä projekteja.",
   "type.code": "Koodi",
   "type.both": "Design + koodi",
+  "publications.showCitation": "Näytä koko viite",
+  "publications.hideCitation": "Piilota koko viite",
   "image.coming": "Kuva tulossa",
   "draft.badge": "Luonnos",
   "caseStudy.role": "Rooli",

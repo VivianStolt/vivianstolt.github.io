@@ -1,20 +1,76 @@
 .list {
-  list-style: none;
+  display: grid;
+  gap: var(--space-6);
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
-.item + .item {
-  margin-top: var(--space-4);
+.item {
+  display: grid;
+  grid-template-columns: max-content minmax(0, var(--text-column-width));
+  column-gap: var(--space-6);
 }
 
-.title {
-  margin: 0 0 var(--space-1);
-  font-weight: var(--font-weight-bold);
-}
-
-.details {
+.year {
   margin: 0;
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
+  color: var(--color-primary);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing);
+  line-height: var(--line-height-tight);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+  font-size: var(--text-fine);
+  letter-spacing: var(--letter-spacing);
+  line-height: var(--line-height-tight);
+}
+
+.body p {
+  margin: 0;
+}
+
+.body .title {
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: normal;
+}
+
+/* The padding makes the row easier to tap. The space around it stays as in Figma. */
+.citation summary {
+  width: fit-content;
+  padding: var(--space-2) 0;
+  color: var(--color-primary);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  list-style: none;
+}
+
+.citation summary::-webkit-details-marker {
+  display: none;
+}
+
+.citation summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.citation[open] .show,
+.citation:not([open]) .hide {
+  display: none;
+}
+
+.citation p {
+  line-height: var(--line-height-body);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 47.99rem) {
+  .item {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

@@ -31,7 +31,7 @@ describe('About page', () => {
     expect(within(skills).getByRole('heading', { name: 'Design' })).toBeTruthy()
     expect(within(skills).getByRole('heading', { name: 'Code' })).toBeTruthy()
     const publications = screen.getByRole('region', { name: 'Publications' })
-    expect(within(publications).getByText(/INTERACT 2023/)).toBeTruthy()
+    expect(within(publications).getByText('INTERACT 2023 · Design for Equality and Justice')).toBeTruthy()
     expect(screen.getByRole('region', { name: 'Languages' }).textContent).toContain('Finnish (native)')
   })
 

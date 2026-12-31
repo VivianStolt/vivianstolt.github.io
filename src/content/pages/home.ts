@@ -15,6 +15,7 @@ export type HomeContent = {
   moreProjects: string
   /** Name of the round button in the project wheel, for screen readers. */
   wheelButton: string
+  publicationsTitle: string
 }
 
 export const home: Localized<HomeContent> = {
@@ -31,6 +32,7 @@ export const home: Localized<HomeContent> = {
     projectsTitle: 'Projects',
     moreProjects: 'Open more projects',
     wheelButton: 'See all projects',
+    publicationsTitle: 'Publications',
   },
   fi: {
     portraitAlt: 'Vivian sivusta kuvattuna, silmälasit päässä ja katse ylöspäin, sinisävyisenä',
@@ -45,5 +47,6 @@ export const home: Localized<HomeContent> = {
     projectsTitle: 'Projektit',
     moreProjects: 'Avaa lisää projekteja',
     wheelButton: 'Katso kaikki projektit',
+    publicationsTitle: 'Julkaisut',
   },
 }

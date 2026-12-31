@@ -16,13 +16,13 @@
   max-width: var(--section-width);
 }
 
-.projects {
+.stack {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--heading-gap);
 }
 
-.projects > ul {
+.stack > ul {
   width: 100%;
 }
