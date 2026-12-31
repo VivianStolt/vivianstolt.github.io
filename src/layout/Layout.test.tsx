@@ -23,6 +23,14 @@ describe('Layout', () => {
     expect(within(nav).getByRole('link', { name: 'About' }).getAttribute('aria-current')).toBe('page')
   })
 
+  it('links the logo to the front page, with the name and role line', () => {
+    renderAt('/about')
+    const logo = within(screen.getByRole('banner')).getByRole('link', {
+      name: 'Vivian Stolt UX/UI Web Developer',
+    })
+    expect(logo.getAttribute('href')).toBe('/')
+  })
+
   it('shows a not-found page for unknown routes', () => {
     renderAt('/nope')
     expect(screen.getByRole('heading', { level: 1, name: 'Page not found' })).toBeTruthy()

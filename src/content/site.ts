@@ -9,6 +9,5 @@ export const site = {
     email: 'vivianstolt@outlook.com',
     linkedin: 'https://www.linkedin.com/in/vivianstolt',
     github: 'https://github.com/VivianStolt',
-    dribbble: 'https://dribbble.com/Viviangel',
   },
 } as const

@@ -11,7 +11,6 @@ export type ContactContent = {
   elsewhereLabel: string
   linkedinText: string
   githubText: string
-  dribbbleText: string
 }
 
 export const contact: Localized<ContactContent> = {
@@ -25,7 +24,6 @@ export const contact: Localized<ContactContent> = {
     elsewhereLabel: 'Elsewhere',
     linkedinText: 'Work history',
     githubText: 'Code from my projects',
-    dribbbleText: 'Design shots',
   },
   fi: {
     title: 'Yhteystiedot',
@@ -34,6 +32,5 @@ export const contact: Localized<ContactContent> = {
     elsewhereLabel: 'Muualla',
     linkedinText: 'Työhistoria',
     githubText: 'Koodia projekteistani',
-    dribbbleText: 'Design-töitä',
   },
 }

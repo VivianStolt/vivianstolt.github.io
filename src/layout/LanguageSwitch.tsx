@@ -9,11 +9,7 @@ export function LanguageSwitch() {
     <div className={styles.switch} role="group" aria-label={t('lang.label')}>
       {LANGUAGES.map((code, i) => (
         <span key={code} className={styles.item}>
-          {i > 0 && (
-            <span className={styles.divider} aria-hidden="true">
-              |
-            </span>
-          )}
+          {i > 0 && <span className={styles.divider} aria-hidden="true" />}
           <button
             type="button"
             className={styles.button}

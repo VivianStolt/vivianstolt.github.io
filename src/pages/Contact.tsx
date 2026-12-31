@@ -15,7 +15,6 @@ export function Contact() {
   const elsewhere = [
     { name: t('footer.linkedin'), href: site.contact.linkedin, text: content.linkedinText },
     { name: t('footer.github'), href: site.contact.github, text: content.githubText },
-    { name: t('footer.dribbble'), href: site.contact.dribbble, text: content.dribbbleText },
   ]
 
   return (

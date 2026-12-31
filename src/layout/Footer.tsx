@@ -11,7 +11,6 @@ export function Footer() {
   const external = [
     { href: site.contact.linkedin, label: t('footer.linkedin') },
     { href: site.contact.github, label: t('footer.github') },
-    { href: site.contact.dribbble, label: t('footer.dribbble') },
   ]
 
   return (

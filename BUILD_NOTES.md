@@ -108,4 +108,14 @@ One short entry per step: what Vivian asked, what was built, what she changed or
   - The contrast test also handles see-through colours, and checks borders (3:1).
 - **Checked:** `npm run check`, 1440 px and 360 px, English and Finnish, button hover, the ink effect, no console errors.
 - **Where to see it:** every page has the new colours and fonts. The front page heading "Featured projects" uses VivinFont. The layout follows in steps 10 to 15.
-- **Vivian changed or rejected:** _(fill in after review)_
+- **Vivian changed or rejected:** nothing; she asked to commit it.
+
+## Step 10: Header (2026-12-31)
+- **Asked:** the header from Figma. She also sent the right years and links for the publications.
+- **Built:**
+  - The header lies straight on the ink background, over the full width: `Logo` (triangle mark, name, line, role), menu and language switch. It has the Figma sizes at 1792 px and shrinks with the screen.
+  - The menu has a light, blurred surface behind it, so it stays readable when dark ink flows under it.
+  - Pink underline for the current page and language.
+  - Dribbble is gone from the footer, the Contact page and the content files.
+  - Narrow screens (under 1024 px): logo and language on the first row, menu on the second. Only until Vivian designs the phone version.
+- **Vivian changed or rejected:** nothing; she asked to commit it.

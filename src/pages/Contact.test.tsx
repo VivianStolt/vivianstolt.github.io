@@ -14,13 +14,12 @@ describe('Contact page', () => {
     expect(email.getAttribute('href')).toBe(`mailto:${site.contact.email}`)
   })
 
-  it('links to LinkedIn, GitHub and Dribbble in a new tab', () => {
+  it('links to LinkedIn and GitHub in a new tab', () => {
     renderAt('/contact')
     const elsewhere = screen.getByRole('region', { name: 'Elsewhere' })
     for (const [name, href] of [
       ['LinkedIn', site.contact.linkedin],
       ['GitHub', site.contact.github],
-      ['Dribbble', site.contact.dribbble],
     ]) {
       const link = within(elsewhere).getByRole('link', { name: new RegExp(name) })
       expect(link.getAttribute('href')).toBe(href)

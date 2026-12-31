@@ -49,3 +49,6 @@ One line per decision: date, decision, why. Newest at the bottom.
 | 2026-12-31 | Front page: a Publications section is added, "Need a website?" is removed. No Dribbble anywhere. The language switch stays EN and FI. | Vivian's choices. |
 | 2026-12-31 | Open wheel, later step: 60 px gaps, Accent outline, slices shrink by angle only, 5 slices fading 100, 80, 60, 40, 20 %, only an x in the centre, selected slice on the right as in Figma, no filter. | Vivian's answers where `docs/WHEEL_SPEC.md`, CLAUDE.md and Figma differed. |
 | 2026-12-31 | The contact form sends through Formspree. | GitHub Pages has no server. |
+| 2026-12-31 | The header menu has a see-through, blurred surface behind it. The logo has none. | The ink moves, so dark ink can flow behind the menu and hide the text. Vivian said the logo may blend in. |
+| 2026-12-31 | The current page and the chosen language have a pink underline instead of pink text. | Pink text is 2.0:1 against the page colour; AA needs 4.5:1. |
+| 2026-12-31 | Publications are listed by the year Springer published them: 2024 (INTERACT 2023) and 2025 (HWID 2024). Small text in that list stays 14 px. | Vivian's correction, checked against the DOI records. The text size is her choice. |

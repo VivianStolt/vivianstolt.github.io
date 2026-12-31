@@ -35,6 +35,7 @@
   /* Vivian's own stencil font. Only A-Z, Å, Ä, Ö and ! " ' , : ? so use it for big section headings only. */
   --font-stencil: 'VivinFont', var(--font-heading);
   --font-weight-regular: 400;
+  --font-weight-medium: 500;
   --font-weight-bold: 700;
 
   --text-xs: 0.8125rem;  /* 13px */
@@ -47,10 +48,15 @@
   --text-3xl: clamp(2.25rem, 5vw + 1rem, 3.5rem);
   --text-stencil: clamp(2.25rem, 10vw, 4rem); /* 64px from 640px up */
 
+  /* Header: 32px on a 1792px wide screen as in Figma, smaller on narrower screens. */
+  --text-logo: clamp(1.25rem, 1.786vw, 2rem);
+  --text-nav: clamp(1.1875rem, 1.786vw, 2rem);
+
   --line-height-tight: 1.15;
   --line-height-body: 1.5;
 
   --letter-spacing: 0.07em;
+  --letter-spacing-nav: 0.12em;
 
   --label-letter-spacing: 0.32em;
   --label-size: var(--text-sm);
@@ -73,6 +79,7 @@
   --radius-pill: 999px;
 
   --border-width: 2px;
+  --surface-blur: 10px;
   --color-hover-border: var(--color-primary);
   --panel-padding: clamp(var(--space-4), 3vw, var(--space-6));
 

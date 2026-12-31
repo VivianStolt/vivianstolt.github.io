@@ -82,7 +82,7 @@ Vivian must be able to add a new project page without touching components.
    - Timeline "From industrial design to code": Aalto MA (2021–2023), Wärtsilä design lead (2022–2023), Kongsberg thesis (2023), backpacking career break in Australia and Asia, freelancer (2025–), Hive Helsinki (2026–).
 5. **Contact**: email, LinkedIn, GitHub. Also as a footer on every page except Home. No Dribbble (decided 2026-12-31).
 
-**Header** on every page: name (links home), Projects, About, Contact, EN | FI switch. Services joins the menu when that page exists.
+**Header** on every page, straight on the ink background: logo with name and role line (links home), Projects, About, Contact, EN | FI switch. The current page and language have a pink underline. Services joins the menu when that page exists.
 
 **Wireframes:** Vivian has low-fidelity wireframes of Home (desktop, wheel open, mobile), Projects, the case study page and Services. If she adds PNG exports to `docs/wireframes/`, follow their layout; the look comes from tokens, not from the grey wireframes.
 
@@ -111,10 +111,9 @@ Vivian must be able to add a new project page without touching components.
 **Technical skills:** Go, JavaScript, TypeScript, Node.js, HTML and CSS, SQL (SQLite), REST/JSON APIs, Socket.IO, Go unit tests, API testing with Postman, Docker, Git, Linux and the command line, database design with ERDs. Hardware: Arduino basics only.
 
 **Publications** (with A. W. Joseph and V. Roto):
-- "Participatory Design Approach to Sustainable Voyage Planning: Case Maritime Autonomous Surface Ships", INTERACT 2023.
-- "Futures HCD: Human-Centred Design for Uncertain Future", HWID 2024.
-- "User Experience Goals for Designing Human-AI Teaming in Industry 5.0", HWID 2026, London (conference paper; title from Vivian's Figma file).
-- `[TODO: confirm title and link]` A Springer chapter.
+- 2024: "Participatory Design Approach to Sustainable Voyage Planning – Case Maritime Autonomous Surface Ships", INTERACT 2023 (Design for Equality and Justice), pp. 388–393. https://link.springer.com/chapter/10.1007/978-3-031-61688-4_38
+- 2025: "Futures HCD - Human-Centred Design for Uncertain Future", HWID 2024 (Human Work Interaction Design. Sustainable Workplaces by Design), pp. 20–38. https://link.springer.com/chapter/10.1007/978-3-031-95334-7_2
+- 2026: "User Experience Goals for Designing Human-AI Teaming in Industry 5.0", HWID 2026, London (conference paper). https://research.aalto.fi/en/publications/user-experience-goals-for-designing-human-ai-teaming-in-industry-/ `[TODO: full citation]`
 
 **Work and projects**
 - **Freelance UX/UI designer and web builder, own business, 2025–present.** Client websites from Figma to launch on Shopify, WordPress and Framer, with custom HTML/CSS. Long-term client Suomen Turvavalmennus: website (turvavalmennus.fi, OK to show as a reference), brand materials, email campaigns, Google Ads.

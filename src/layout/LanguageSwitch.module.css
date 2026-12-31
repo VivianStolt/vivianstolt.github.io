@@ -1,39 +1,33 @@
-.switch {
-  display: flex;
-  align-items: center;
-  font-size: var(--text-sm);
-}
-
+.switch,
 .item {
   display: flex;
   align-items: center;
 }
 
 .divider {
-  color: var(--color-text-muted);
-  padding: 0 var(--space-1);
+  width: 0.125em;
+  height: 1.15em;
+  margin: 0 0.4em;
+  background: var(--color-primary);
 }
 
 .button {
   font: inherit;
   font-weight: var(--font-weight-bold);
-  color: var(--color-text-muted);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-nav);
+  color: var(--color-primary);
   background: none;
   border: 0;
-  padding: var(--space-2);
+  padding: 0;
   min-width: 44px;
   min-height: 44px;
   cursor: pointer;
-  border-radius: var(--radius-sm);
 }
 
-.button:hover {
-  color: var(--color-primary);
-}
-
+/* Pink is too light for text, so it marks the chosen language as an underline. */
+.button:hover,
 .button[aria-pressed='true'] {
-  color: var(--color-primary);
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
-  text-decoration-thickness: 2px;
+  text-decoration: underline var(--color-accent) 0.125em;
+  text-underline-offset: 0.25em;
 }
