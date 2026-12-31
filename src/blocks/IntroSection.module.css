@@ -1,0 +1,19 @@
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, var(--text-column-width));
+  justify-content: end;
+}
+
+.text {
+  margin-top: var(--heading-gap);
+}
+
+.text p {
+  margin: 0 0 var(--space-5);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}

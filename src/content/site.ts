@@ -5,6 +5,9 @@
 export const site = {
   name: 'Vivian Stolt',
   roleLine: 'UX/UI Web Developer',
+  /** The file is public/Vivian-Stolt-CV.pdf. To update it, replace the file and keep the name.
+      It must not have a phone number or references. */
+  cvUrl: `${import.meta.env.BASE_URL}Vivian-Stolt-CV.pdf`,
   contact: {
     email: 'vivianstolt@outlook.com',
     linkedin: 'https://www.linkedin.com/in/vivianstolt',

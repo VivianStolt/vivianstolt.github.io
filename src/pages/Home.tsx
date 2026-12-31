@@ -1,8 +1,7 @@
 import { Link } from 'react-router'
 import { ButtonLink } from '../blocks/ButtonLink.tsx'
-import { CtaBand } from '../blocks/CtaBand.tsx'
+import { IntroSection } from '../blocks/IntroSection.tsx'
 import { NameHero } from '../blocks/NameHero.tsx'
-import { Panel } from '../blocks/Panel.tsx'
 import { ProjectGrid } from '../blocks/ProjectGrid.tsx'
 import { StencilHeading } from '../blocks/StencilHeading.tsx'
 import { heroLetters, heroPortrait } from '../content/pages/heroImages.ts'
@@ -31,19 +30,19 @@ export function Home() {
       />
 
       <div className={styles.content}>
-        <Panel>
-          {content.intro.map((paragraph) => (
-            <p key={paragraph} className={styles.intro}>
-              {paragraph}
-            </p>
-          ))}
-          <div className={styles.actions}>
-            <ButtonLink to="/projects">{content.primaryAction}</ButtonLink>
-            <ButtonLink to="/about" variant="secondary">
-              {content.secondaryAction}
-            </ButtonLink>
-          </div>
-        </Panel>
+        <IntroSection
+          id="about-title"
+          title={content.aboutTitle}
+          paragraphs={content.intro}
+          actions={
+            <>
+              <ButtonLink to="/about">{content.readMore}</ButtonLink>
+              <ButtonLink href={site.cvUrl} variant="secondary" newTabLabel={t('footer.opensNewTab')}>
+                {content.cvLabel}
+              </ButtonLink>
+            </>
+          }
+        />
 
         <section aria-labelledby="featured-title" className={styles.featured}>
           <div className={styles.sectionHead}>
@@ -60,12 +59,6 @@ export function Home() {
             columns="two"
           />
         </section>
-
-        <CtaBand
-          title={content.ctaTitle}
-          text={content.ctaText}
-          action={<ButtonLink to="/contact">{content.ctaAction}</ButtonLink>}
-        />
       </div>
     </>
   )

@@ -1,6 +1,7 @@
 import { cleanup, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { about } from '../content/pages/about.ts'
+import { site } from '../content/site.ts'
 import { renderAt } from '../test/renderApp.tsx'
 
 beforeEach(() => localStorage.clear())
@@ -34,9 +35,10 @@ describe('About page', () => {
     expect(screen.getByRole('region', { name: 'Languages' }).textContent).toContain('Finnish (native)')
   })
 
-  it('hides the CV button until a CV without private details exists', () => {
+  it('links to the CV', () => {
     renderAt('/about')
-    expect(screen.queryByRole('link', { name: /Download my CV/ })).toBeNull()
+    const cv = screen.getByRole('link', { name: /Download my CV/ })
+    expect(cv.getAttribute('href')).toBe(site.cvUrl)
   })
 
   it('never shows the phone number', () => {

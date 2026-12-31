@@ -17,7 +17,9 @@ describe('Finnish version', () => {
 
   it('shows the front page in Finnish', () => {
     renderAt('/')
-    expect(screen.getByRole('link', { name: 'Katso projektini' })).toBeTruthy()
+    const about = screen.getByRole('region', { name: 'Minusta' })
+    expect(within(about).getByRole('link', { name: 'Lue lisää' })).toBeTruthy()
+    expect(within(about).getByRole('link', { name: /Oma CV/ })).toBeTruthy()
     expect(screen.getByRole('region', { name: 'Nostetut projektit' })).toBeTruthy()
   })
 

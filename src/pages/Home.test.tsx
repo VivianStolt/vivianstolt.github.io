@@ -2,6 +2,7 @@ import { cleanup, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { home } from '../content/pages/home.ts'
 import { localize } from '../content/pages/localized.ts'
+import { site } from '../content/site.ts'
 import { renderAt } from '../test/renderApp.tsx'
 
 beforeEach(() => localStorage.clear())
@@ -36,12 +37,23 @@ describe('Home page', () => {
     ])
   })
 
-  it('links to Projects, About and Contact', () => {
+  it('introduces her in the About section, with links to About and the CV', () => {
     renderAt('/')
-    expect(screen.getByRole('link', { name: 'See my projects' }).getAttribute('href')).toBe('/projects')
-    expect(screen.getByRole('link', { name: 'About me' }).getAttribute('href')).toBe('/about')
-    const cta = screen.getByRole('region', { name: 'Need a website?' })
-    expect(within(cta).getByRole('link', { name: 'Get in touch' }).getAttribute('href')).toBe('/contact')
+    const section = screen.getByRole('region', { name: 'About' })
+    for (const paragraph of home.en.intro) expect(within(section).getByText(paragraph)).toBeTruthy()
+    expect(within(section).getByRole('link', { name: 'Read more' }).getAttribute('href')).toBe('/about')
+    const cv = within(section).getByRole('link', { name: /My CV/ })
+    expect(cv.getAttribute('href')).toBe(site.cvUrl)
+    expect(cv.getAttribute('target')).toBe('_blank')
+  })
+
+  it('has a CV file behind the CV link', () => {
+    expect(Object.keys(import.meta.glob('/public/*.pdf'))).toContain(`/public${site.cvUrl}`)
+  })
+
+  it('no longer advertises website work', () => {
+    renderAt('/')
+    expect(screen.queryByText('Need a website?')).toBeNull()
   })
 })
 

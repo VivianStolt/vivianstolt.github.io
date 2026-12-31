@@ -78,7 +78,7 @@ Vivian must be able to add a new project page without touching components.
    - Mobile (under about 768 px): a swipeable horizontal carousel instead of the wheel. Ask Vivian before designing the phone version of the hero and the wheel.
 2. **Projects**: full list with a filter (All / Design / Code). Grid of cards: cover, title, year, type, a few tags. Later filters (skill, technology, year, search) should be easy to add.
 3. **Case study page**: one template rendering the markdown (Section 7). Include a short "On this page" link list and previous/next project links at the bottom.
-4. **About**: story, photo, skills, timeline, publications, languages, CV download link (`[TODO: CV PDF]`).
+4. **About**: story, photo, skills, timeline, publications, languages, CV download link (`public/Vivian-Stolt-CV.pdf`; to update it, replace the file and keep the name).
    - Timeline "From industrial design to code": Aalto MA (2021–2023), Wärtsilä design lead (2022–2023), Kongsberg thesis (2023), backpacking career break in Australia and Asia, freelancer (2025–), Hive Helsinki (2026–).
 5. **Contact**: email, LinkedIn, GitHub. Also as a footer on every page except Home. No Dribbble (decided 2026-12-31).
 

@@ -8,6 +8,7 @@ import { Timeline } from '../blocks/Timeline.tsx'
 import { about } from '../content/pages/about.ts'
 import { localize } from '../content/pages/localized.ts'
 import { profilePhoto } from '../content/pages/photo.ts'
+import { site } from '../content/site.ts'
 import { useLanguage } from '../i18n/useLanguage.ts'
 import { useDocumentTitle } from './useDocumentTitle.ts'
 import styles from './About.module.css'
@@ -32,13 +33,11 @@ export function About() {
             alt={content.photoAlt}
             className={styles.image}
           />
-          {content.cvUrl && (
-            <div className={styles.cv}>
-              <ButtonLink href={content.cvUrl} newTabLabel={t('footer.opensNewTab')}>
-                {content.cvLabel}
-              </ButtonLink>
-            </div>
-          )}
+          <div className={styles.cv}>
+            <ButtonLink href={site.cvUrl} newTabLabel={t('footer.opensNewTab')}>
+              {content.cvLabel}
+            </ButtonLink>
+          </div>
         </Panel>
 
         <Panel as="section" className={styles.skills} aria-labelledby="skills-title">

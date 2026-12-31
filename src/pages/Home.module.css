@@ -1,22 +1,17 @@
-/* The hero uses the full width; everything below it keeps the normal content width. */
+/* Everything below the hero lies on one see-through sheet over the ink background. */
 .content {
   display: flex;
   flex-direction: column;
-  gap: var(--space-7);
-  max-width: calc(var(--content-max-width) + 2 * var(--page-gutter));
-  margin: 0 auto;
-  padding: var(--space-6) var(--page-gutter);
+  align-items: center;
+  gap: var(--section-gap);
+  padding: var(--space-5) var(--page-gutter);
+  background: var(--color-surface-glass);
+  backdrop-filter: blur(var(--surface-blur));
 }
 
-.intro {
-  max-width: 40rem;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-5);
-  margin-top: var(--space-5);
+.content > section {
+  width: 100%;
+  max-width: var(--section-width);
 }
 
 .featured {
@@ -25,7 +20,7 @@
   gap: var(--space-4);
 }
 
-/* The label sits on the watercolour here, so it gets its own white pill for contrast. */
+/* Old look; the project wheel replaces this part. */
 .sectionHead {
   display: flex;
   flex-wrap: wrap;

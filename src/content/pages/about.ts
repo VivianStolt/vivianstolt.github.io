@@ -36,8 +36,6 @@ export type AboutContent = {
   languagesLabel: string
   languages: string[]
   cvLabel: string
-  /** Link to a CV PDF without phone number and references. null until it exists. */
-  cvUrl: string | null
   viewProject: string
 }
 
@@ -146,7 +144,6 @@ export const about: Localized<AboutContent> = {
     languagesLabel: 'Languages',
     languages: ['Finnish (native)', 'English (excellent)'],
     cvLabel: 'Download my CV (PDF)',
-    cvUrl: null,
     viewProject: 'Read the case study',
   },
   fi: {

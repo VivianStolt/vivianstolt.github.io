@@ -129,3 +129,12 @@ One short entry per step: what Vivian asked, what was built, what she changed or
   - The old `Hero` block is gone. Its text waits in a white panel under the hero until step 12.
 - **Changed while checking:** the live colour blend from Figma hid the face when ink flowed behind it, so the finished colours are now in the picture itself.
 - **Vivian changed or rejected:** the hero first followed the width of the page, so the second row was cut off on her screen. She asked for it to follow the height of the view.
+
+## Step 12: About section on Home (2026-12-31)
+- **Asked:** the About section from Figma, with READ MORE and MY CV.
+- **Built:**
+  - New block `IntroSection`: stencil heading, text column and buttons, on a see-through sheet over the ink.
+  - READ MORE opens the About page. MY CV opens the CV in a new tab. The About page now has its CV button too.
+  - The "Need a website?" band is gone, with its texts and block.
+- **Checked:** the CV has no phone number, address or referees.
+- **Vivian changed or rejected:** _(fill in after review)_

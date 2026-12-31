@@ -55,3 +55,4 @@ One line per decision: date, decision, why. Newest at the bottom.
 | 2026-12-31 | The hero name is drawn with Vivian's own letter pictures, and the page also has a real `h1`. | Figma's colour fringe effect needs browser features most visitors do not have. |
 | 2026-12-31 | The blue tint is part of the portrait file, not a live blend with the background. | Figma blends it with whatever is behind it. Over moving ink the face changed and disappeared. |
 | 2026-12-31 | The hero is sized by the height of the view, not by its width. | Vivian's choice: both rows of the name show in full when the page opens, as wide as they fit. |
+| 2026-12-31 | The CV is a public PDF, `public/Vivian-Stolt-CV.pdf`, linked from Home and About. | Vivian's updated CV has no phone number and no referees. A fixed file name keeps the link working when she updates it. |
