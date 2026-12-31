@@ -1,0 +1,57 @@
+/* Do not add opacity, transform, filter or z-index to .hero or .stage: that would cut the blur
+   inside the letters off from the ink background. */
+
+/* Fills the first view under the header. The end of the portrait is cut at the bottom edge. */
+.hero {
+  --hero-height: max(12rem, 100svh - var(--header-height) - var(--hero-gap));
+
+  max-height: var(--hero-height);
+  margin-top: var(--hero-gap);
+  overflow: hidden;
+}
+
+/* All positions inside are shares of the 1792 x 1025 px frame in Figma, so it scales as one picture.
+   As wide as the page, but never so wide that the second row drops below the first view:
+   the letters end at 929 px of the frame, and 24 px of air is left under them. */
+.stage {
+  position: relative;
+  width: min(100%, var(--hero-height) * 1792 / 953);
+  aspect-ratio: 1792 / 1025;
+  margin: 0 auto;
+}
+
+.portrait {
+  position: absolute;
+  bottom: 0;
+  left: 37.11%;
+  width: 29.63%;
+  max-width: none;
+}
+
+.letters {
+  position: absolute;
+  inset: 0;
+  padding: 0 1.17%;
+  pointer-events: none;
+}
+
+.row {
+  position: relative;
+}
+
+.row + .row {
+  margin-top: 4.49%;
+}
+
+.rowImage {
+  position: relative;
+  width: 100%;
+}
+
+/* Blurs what is behind the letters, only inside their shape. */
+.glass {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(var(--letter-blur));
+  mask-size: 100% 100%;
+}

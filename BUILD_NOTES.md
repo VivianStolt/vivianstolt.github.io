@@ -119,3 +119,13 @@ One short entry per step: what Vivian asked, what was built, what she changed or
   - Dribbble is gone from the footer, the Contact page and the content files.
   - Narrow screens (under 1024 px): logo and language on the first row, menu on the second. Only until Vivian designs the phone version.
 - **Vivian changed or rejected:** nothing; she asked to commit it.
+
+## Step 11: Hero (2026-12-31)
+- **Asked:** the hero from Figma, with her own letter pictures and the running ink background.
+- **Built:**
+  - New block `NameHero`: the letters and the portrait over the ink, across the full width. It fills the first view and scales as one picture. The ink is blurred inside the letters, as in Figma.
+  - A real `h1` for screen readers and search engines, and an alt text for the portrait in English and Finnish.
+  - Pictures as WebP in `src/assets/hero/`, about 270 kB in total.
+  - The old `Hero` block is gone. Its text waits in a white panel under the hero until step 12.
+- **Changed while checking:** the live colour blend from Figma hid the face when ink flowed behind it, so the finished colours are now in the picture itself.
+- **Vivian changed or rejected:** the hero first followed the width of the page, so the second row was cut off on her screen. She asked for it to follow the height of the view.

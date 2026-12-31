@@ -12,6 +12,12 @@
   padding: var(--space-6) var(--page-gutter);
 }
 
+/* The front page sets its own widths, so the hero can reach the edges. */
+.fullWidth {
+  max-width: none;
+  padding: 0;
+}
+
 .main:focus {
   outline: none;
 }

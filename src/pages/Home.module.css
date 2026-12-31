@@ -1,7 +1,22 @@
-.page {
+/* The hero uses the full width; everything below it keeps the normal content width. */
+.content {
   display: flex;
   flex-direction: column;
   gap: var(--space-7);
+  max-width: calc(var(--content-max-width) + 2 * var(--page-gutter));
+  margin: 0 auto;
+  padding: var(--space-6) var(--page-gutter);
+}
+
+.intro {
+  max-width: 40rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
 }
 
 .featured {

@@ -52,6 +52,10 @@
   --text-logo: clamp(1.25rem, 1.786vw, 2rem);
   --text-nav: clamp(1.1875rem, 1.786vw, 2rem);
 
+  /* The hero uses this to fit in the first view. */
+  --header-height: calc(var(--space-5) + max(48px, 1.66 * var(--text-logo)));
+  --hero-gap: var(--space-5);
+
   --line-height-tight: 1.15;
   --line-height-body: 1.5;
 
@@ -80,6 +84,7 @@
 
   --border-width: 2px;
   --surface-blur: 10px;
+  --letter-blur: 4.8px;
   --color-hover-border: var(--color-primary);
   --panel-padding: clamp(var(--space-4), 3vw, var(--space-6));
 
@@ -88,4 +93,11 @@
 
   --duration-fast: 150ms;
   --duration-button: 250ms;
+}
+
+/* Narrow screens: the header has two rows. */
+@media (max-width: 64rem) {
+  :root {
+    --header-height: calc(var(--page-gutter) + 2 * 44px + var(--space-2));
+  }
 }

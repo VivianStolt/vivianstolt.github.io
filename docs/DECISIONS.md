@@ -52,3 +52,6 @@ One line per decision: date, decision, why. Newest at the bottom.
 | 2026-12-31 | The header menu has a see-through, blurred surface behind it. The logo has none. | The ink moves, so dark ink can flow behind the menu and hide the text. Vivian said the logo may blend in. |
 | 2026-12-31 | The current page and the chosen language have a pink underline instead of pink text. | Pink text is 2.0:1 against the page colour; AA needs 4.5:1. |
 | 2026-12-31 | Publications are listed by the year Springer published them: 2024 (INTERACT 2023) and 2025 (HWID 2024). Small text in that list stays 14 px. | Vivian's correction, checked against the DOI records. The text size is her choice. |
+| 2026-12-31 | The hero name is drawn with Vivian's own letter pictures, and the page also has a real `h1`. | Figma's colour fringe effect needs browser features most visitors do not have. |
+| 2026-12-31 | The blue tint is part of the portrait file, not a live blend with the background. | Figma blends it with whatever is behind it. Over moving ink the face changed and disappeared. |
+| 2026-12-31 | The hero is sized by the height of the view, not by its width. | Vivian's choice: both rows of the name show in full when the page opens, as wide as they fit. |

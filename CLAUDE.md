@@ -68,7 +68,7 @@ Vivian must be able to add a new project page without touching components.
 
 **v1 (ship first):**
 1. **Home** (redesign decided 2026-12-31, follows the Figma frame "Front page"), top to bottom:
-   - Hero: the outlined letters VIVIAN STOLT (`public/Vivian.png`, `public/Stolt.png`) with her silhouette between them, over the ink background. The name is also a real `h1`.
+   - Hero: the outlined letters VIVIAN STOLT with her blue portrait between them (`src/assets/hero/`), over the ink background. It fills the first view: the name is as wide as possible while both rows show in full. The name is also a real `h1`.
    - About: short intro, READ MORE (to About) and MY CV.
    - Projects: the project wheel with the **4 featured projects** (Kongsberg, Racetrack, Literary Lions Forum, Wärtsilä) and OPEN MORE PROJECTS (to Projects). Project names show on hover and focus, and always for screen readers.
    - Publications: year, linked title, venue, authors, "Show full citation".
@@ -103,7 +103,7 @@ Vivian must be able to add a new project page without touching components.
 - Vivian Stolt, Espoo, Finland. Email: vivianstolt@outlook.com. LinkedIn: linkedin.com/in/vivianstolt. GitHub: github.com/VivianStolt. (Dribbble is not shown on the site.)
 - Role line: **UX/UI Web Developer**. MA in Collaborative and Industrial Design (UX/UI focus), Aalto University, 2021–2023. Software engineering student at Hive Helsinki since April 2026 (project-based, peer-to-peer; no teachers).
 - Languages: Finnish (native), English (excellent).
-- **Photo:** her square photo (`src/content/pages/images/vivian.webp`) is used on the About page only. Not on the front page (her choice, 2026-12-19).
+- **Photo:** her square photo (`src/content/pages/images/vivian.webp`) is used on the About page only. The front page has the blue profile portrait from Figma (2026-12-31).
 - **Not on the site:** her phone number and her CV references (names and contact details of referees).
 
 **UX skills she has practised:** user research (on-site interviews, field studies, usability testing with real users), user profiles and experience goals, journey mapping, user flows and wireframes, writing specifications and requirements, Figma prototyping, Figma components, variants and design systems, Double Diamond, facilitating workshops, brainstorming sessions and design sprints.

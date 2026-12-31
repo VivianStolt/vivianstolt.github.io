@@ -20,7 +20,11 @@ export function Layout() {
         {t('skipToContent')}
       </a>
       <Header />
-      <main id="main" tabIndex={-1} className={styles.main}>
+      <main
+        id="main"
+        tabIndex={-1}
+        className={pathname === '/' ? `${styles.main} ${styles.fullWidth}` : styles.main}
+      >
         <Outlet />
       </main>
       <Footer />

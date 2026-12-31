@@ -1,9 +1,11 @@
 import { Link } from 'react-router'
 import { ButtonLink } from '../blocks/ButtonLink.tsx'
 import { CtaBand } from '../blocks/CtaBand.tsx'
-import { Hero } from '../blocks/Hero.tsx'
+import { NameHero } from '../blocks/NameHero.tsx'
+import { Panel } from '../blocks/Panel.tsx'
 import { ProjectGrid } from '../blocks/ProjectGrid.tsx'
 import { StencilHeading } from '../blocks/StencilHeading.tsx'
+import { heroLetters, heroPortrait } from '../content/pages/heroImages.ts'
 import { home } from '../content/pages/home.ts'
 import { localize } from '../content/pages/localized.ts'
 import { getFeaturedProjects } from '../content/projects.ts'
@@ -21,42 +23,50 @@ export function Home() {
   const featured = getFeaturedProjects(lang)
 
   return (
-    <div className={styles.page}>
-      <Hero
-        eyebrow={site.roleLine}
+    <>
+      <NameHero
         title={site.name}
-        paragraphs={content.intro}
-        actions={
-          <>
+        portrait={{ ...heroPortrait, alt: content.portraitAlt }}
+        letters={heroLetters}
+      />
+
+      <div className={styles.content}>
+        <Panel>
+          {content.intro.map((paragraph) => (
+            <p key={paragraph} className={styles.intro}>
+              {paragraph}
+            </p>
+          ))}
+          <div className={styles.actions}>
             <ButtonLink to="/projects">{content.primaryAction}</ButtonLink>
             <ButtonLink to="/about" variant="secondary">
               {content.secondaryAction}
             </ButtonLink>
-          </>
-        }
-      />
+          </div>
+        </Panel>
 
-      <section aria-labelledby="featured-title" className={styles.featured}>
-        <div className={styles.sectionHead}>
-          <StencilHeading id="featured-title">{content.featuredLabel}</StencilHeading>
-          <Link to="/projects" className={styles.allLink}>
-            {content.allProjects}
-            <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-        <ProjectGrid
-          projects={featured.map((project) => toCardData(project, t))}
-          placeholderLabel={t('image.coming')}
-          headingLevel="h3"
-          columns="two"
+        <section aria-labelledby="featured-title" className={styles.featured}>
+          <div className={styles.sectionHead}>
+            <StencilHeading id="featured-title">{content.featuredLabel}</StencilHeading>
+            <Link to="/projects" className={styles.allLink}>
+              {content.allProjects}
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <ProjectGrid
+            projects={featured.map((project) => toCardData(project, t))}
+            placeholderLabel={t('image.coming')}
+            headingLevel="h3"
+            columns="two"
+          />
+        </section>
+
+        <CtaBand
+          title={content.ctaTitle}
+          text={content.ctaText}
+          action={<ButtonLink to="/contact">{content.ctaAction}</ButtonLink>}
         />
-      </section>
-
-      <CtaBand
-        title={content.ctaTitle}
-        text={content.ctaText}
-        action={<ButtonLink to="/contact">{content.ctaAction}</ButtonLink>}
-      />
-    </div>
+      </div>
+    </>
   )
 }

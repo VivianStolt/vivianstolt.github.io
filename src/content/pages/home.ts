@@ -6,6 +6,7 @@
 import type { Localized } from './localized.ts'
 
 export type HomeContent = {
+  portraitAlt: string
   intro: string[]
   primaryAction: string
   secondaryAction: string
@@ -18,6 +19,7 @@ export type HomeContent = {
 
 export const home: Localized<HomeContent> = {
   en: {
+    portraitAlt: 'Vivian in profile, wearing glasses and looking up, tinted blue',
     intro: [
       "I'm a UX/UI designer and web developer in Espoo, Finland. I work best between users and code.",
       'I have taken a system nobody had used yet from field interviews in Norwegian harbours to Figma UI, led design in a ten-person engineering team whose project ended in a patent, and delivered client websites from Figma to launch.',
@@ -32,6 +34,7 @@ export const home: Localized<HomeContent> = {
     ctaAction: 'Get in touch',
   },
   fi: {
+    portraitAlt: 'Vivian sivusta kuvattuna, silmälasit päässä ja katse ylöspäin, sinisävyisenä',
     intro: [
       'Olen UX/UI-suunnittelija ja web-kehittäjä Espoosta. Olen parhaimmillani käyttäjien ja koodin välissä.',
       'Olen vienyt järjestelmän, jota kukaan ei ollut vielä käyttänyt, kenttähaastatteluista Norjan satamissa Figma-käyttöliittymään. Olen johtanut suunnittelua kymmenen hengen insinööritiimissä, jonka projekti päättyi patenttiin, ja toteuttanut asiakkaille verkkosivuja Figmasta julkaisuun asti.',
